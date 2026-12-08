@@ -22,7 +22,7 @@ Spätabgabe: +1 Woche mit −20 %.
 | 3 | **Abschnitt 2 Data Understanding:** Zelle `01_dataUnderstanding` unter dem Loader, 2a–2g als `s.note()`, Plots, Report-Text | **A** | ZA | 4 h | ⏳ |
 | 4 | **Abschnitt 3 Data Preparation:** `02_dataCleaning`, `03_featureEngineering` mit allen Notizen 3a–3d, Abbildung, Report-Text | **B** | ZA | 4 h | ✅ |
 | 5 | Report-Gerüst (ACM, LaTeX), ZIP-Skript, blinder Prüfer | B | ZA | 2 h | ✅ |
-| 6 | **Erst nach #3:** finaler Run-All für die Zwischenabgabe (Abschnitt 3 baut auf 2 auf), ohne `BEAM_TRIPLESTORE=off`, Commit vorher pushen, damit `beam:gitCommit` den A3-Stand trägt; (mit Senden an den Triplestore), ZIP bauen, Upload | **A** | ZA | 0,5 h | ⏳ |
+| 6 | **Erst nach #3:** finaler Lauf für die Zwischenabgabe (**nicht Run All:** von oben bis inkl. `03_featureEngineering`, dann die Zelle „Compile results“; 04–08 brauchen das Modell, 06 würde sonst abbrechen und als Fehllauf in `provenance/` landen) (Abschnitt 3 baut auf 2 auf), ohne `BEAM_TRIPLESTORE=off`, Commit vorher pushen, damit `beam:gitCommit` den A3-Stand trägt; (mit Senden an den Triplestore), ZIP bauen, Upload | **A** | ZA | 0,5 h | ⏳ |
 | 7 | **Abschnitt 4 Modeling:** `04_dataSplitting` (4c), `05_modelTraining` (4a, b, d–g), Tuning-Plot | **A** | EA | 6 h | ⏳ |
 | 8 | **Abschnitt 5 Evaluation:** `06_modelEvaluation`, `07_biasAnalysis`, Messwerte im Results-Cell (Code steht, läuft sobald das Modell da ist), Literatur 5b(i), Report-Text | **B** | EA | 4 h | 🟡 Code fertig, Text nach Modell |
 | 9 | **Abschnitt 6 Deployment:** `08_deploymentReview` (6a–d) | A+B | EA | 2 h | ⏳ |
@@ -85,8 +85,10 @@ Beide lokal mit `BEAM_TRIPLESTORE=off`, also noch nicht im Kurs-Triplestore. Die
 ```bash
 cd A3_DM1_051
 python -m venv .venv && .venv/bin/pip install -r requirements.txt     # einmalig (Windows: .venv\Scripts\pip)
-jupyter lab airbnb_price_prediction.ipynb                             # Run All
+jupyter lab airbnb_price_prediction.ipynb                             # Zwischenabgabe: bis 03_featureEngineering + Compile results; Endabgabe: Run All
 ```
+
+- **Zwischenabgabe = nur Abschnitte 1–3** (Angabe S. 3 und „Submit Sections 1, 2 and 3 as the interim submission“). Der Report blendet 4–7 per `\interimtrue` aus; für die Endabgabe auf `\interimfalse` stellen. Code für 5 (`06`, `07`) steht schon, wird aber erst im Jänner ausgeführt.
 
 - Testläufe ohne Senden an den Kurs-Triplestore: vorher `BEAM_TRIPLESTORE=off` setzen (Windows: `set BEAM_TRIPLESTORE=off`). **Der finale Lauf vor jeder Abgabe läuft ohne diese Variable**, damit die Spuren im Triplestore landen.
 - Zeichnung geändert (Karte, Box)? `BI2026_gr051_airbnb.boxology` in https://t4b.komunitech.id öffnen, ändern, Save, Datei hier ersetzen, dann `python export_notebook.py --keep airbnb_price_prediction.ipynb` (behält unseren Code).

@@ -18,6 +18,6 @@ We predict the price of an Airbnb listing for two guests and two nights (`realSu
 | `export_notebook.py` | re-export the notebook after the drawing changed, keeping our code |
 | `build_zip.py` | build and check the submission ZIP |
 
-Run: `pip install -r requirements.txt`, then open the notebook and Run All. For test runs set `BEAM_TRIPLESTORE=off` (nothing is sent to the course triplestore); the final run before a submission runs without it.
+Run: `pip install -r requirements.txt`, then open the notebook. **Interim submission (sections 1–3): do not Run All.** Run from the top through `03_featureEngineering`, then the Compile-results cell; cells 04–08 need the model and stay for January (otherwise 06 fails and the failed run lands in `provenance/`). Final submission: Run All. For test runs set `BEAM_TRIPLESTORE=off` (nothing is sent to the course triplestore); the final run before a submission runs without it.
 
 License: code MIT, text/figures/drawing/traces CC BY 4.0, see `LICENSE.md`.
