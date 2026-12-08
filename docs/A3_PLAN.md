@@ -70,6 +70,15 @@ Punkte je Abschnitt stehen nicht in der Angabe ❓ (bekannt: A3 = 50 P gesamt, I
 | Format | ACM 2-spaltig, Namen + Gruppe + Matrikelnr. als Autoren, A/B klar, alle Abbildungen/Tabellen nummeriert und im Text erklärt, Struktur wie Angabe | `report/` (acmart sigconf) | B | 🟡 Gerüst |
 | ❓ | Was genau zur Zwischenabgabe gehört (nur PDF oder alles)? Q&A-Frage vom 06.12. unbeantwortet | Wir geben das volle ZIP ab (Obermenge) | – | ❓ |
 
+### Offen für die Endabgabe (Provenance-Check gegen die Tutorial-Folien, 08.12.)
+
+Zwischenabgabe erfüllt die Checkliste der Folien (S. 41) bis auf Punkt 10; offen bleibt nur, was erst mit dem Modell geht:
+
+1. **Alle 5 Metriken mit Messwert** (Folien-Checkliste Punkt 10): `metric_values` in der Compile-results-Zelle hat erst `shareOfPlausiblePrices` (99,87 %); `R2 Log Price`, `MdAPE`, `Share Within 25 Percent`, `City Error Gap` kommen aus `06_modelEvaluation`/`07_biasAnalysis`. → B (5d)
+2. **Abstract + Conclusion in der Project-report-Zelle** (`REPORT["abstract"]`, `REPORT["conclusion"]`, laut Folien von uns zu schreiben; derzeit leer, das generierte `report.pdf` hat keins). → A+B im finalen Lauf
+3. **Repo öffentlich oder Zenodo-DOI** und `sc:codeRepository` im Loader anpassen (siehe Zeile 0 oben, TODO im Code). → A
+4. Optional, nicht nötig: System-Karte in der Zeichnung (ohne sie gilt der Seitenname „Airbnb Price Prediction“), eigener Text in der Business-Understanding-Zelle (steht im Report Abschnitt 1).
+
 ## Provenance-Läufe bisher
 
 | Run-ID | Wer | Was |
