@@ -1,6 +1,8 @@
 \documentclass[sigconf,nonacm]{acmart}
 \settopmatter{printacmref=false}
 \usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \graphicspath{{../figures/}}
 \newcommand{\todoA}[1]{\textcolor{red}{[A: #1]}}
 \newcommand{\todoB}[1]{\textcolor{blue}{[B: #1]}}
@@ -28,10 +30,113 @@ Responsibilities follow the assignment: Section~\ref{sec:prep} and~\ref{sec:eval
 \maketitle
 
 \section{Business Understanding (Responsible: A)}\label{sec:bu}
-\todoA{1a data source and scenario: host-support service that suggests a fair two-night price for new listings. 1b--e from the T4B cards (Table with objectives, success criteria, metrics, thresholds). 1f AI risks: unequal errors across cities, implausible prices.}
+Objectives, success criteria, metrics and risks are cards in our Tool\-4\-Boxology (T4B) drawing \texttt{BI2026\_gr051\_\allowbreak airbnb.boxology}; the notebook takes them from there and the results cell checks every metric against its threshold. Table~\ref{tab:bu} lists them.
+
+\paragraph{Data source and scenario (1a).}
+Gy\'odi and Nawaro~\cite{gyodi2021determinants} collected 51{,}707 Airbnb offers in ten European cities (Amsterdam, Athens, Barcelona, Berlin, Budapest, Lisbon, London, Paris, Rome, Vienna) and published them on Zenodo under CC~BY~4.0~\cite{gyodi2021data}: one file per city for a weekday and one for a weekend stay, each listing with its total price for two guests and two nights (\texttt{realSum}, EUR) and attributes of the flat, the host and the location (Section~\ref{sec:du}).
+Scenario: a host-support service, run for example by a property manager or by the platform itself, suggests a price when a host puts a new flat online. The host enters city, location, room type, capacity and bedrooms; the service answers with the two-night price that comparable listings ask. The host keeps the decision: the service suggests, it does not set prices.
+
+\paragraph{Business objective (1b) and business success criterion (1c).}
+\emph{Help hosts set fair prices}: a suggestion should be close to what the market asks for a comparable flat, so that a new listing is neither underpriced (lost income) nor overpriced (no bookings). The service is useful if \emph{most suggestions are close to the market price}: at least 60\,\% of the suggested prices lie within $\pm$25\,\% of the real price of an unseen listing. 25\,\% is about the step by which hosts change prices by hand; 60\,\% means that a clear majority of hosts gets a usable starting point.
+
+\paragraph{Data mining goal (1d) and data mining success criteria (1e).}
+\emph{Predict the two-night price}: a regression of \texttt{realSum} (modelled as $\ln$ \texttt{realSum}, Section~\ref{sec:prep}) from the listing attributes. On test listings that the model has never seen, it should \emph{explain most of the price variation} ($R^2$ on the log price $\geq 0.6$) with a \emph{small typical error} (median absolute percentage error, MdAPE, $\leq 25$\,\%). Studies on the same data report $R^2$ of 0.70 to 0.76 for random forests on the raw price with a random split~\cite{pittala2024unveiling,gangarapu2023predicting}; our grouped split (Section~\ref{sec:du}, 2c) is stricter, so 0.6 is ambitious but reachable.
+
+\paragraph{AI risks and how we check them (1f).}
+Two risks are cards with a measurable criterion (Table~\ref{tab:bu}).
+\emph{Unequal errors across cities}: the median price of an entire home is 4.6 times higher in Amsterdam than in Athens (Figure~\ref{fig:cities}); a model tuned on the pooled error could serve hosts in some cities much worse. Criterion: the MdAPE of the worst and the best city differ by at most 10 percentage points. City is therefore our protected attribute (Section~\ref{sec:du}, 2e).
+\emph{Implausible prices in the data}: a few listings ask several thousand euros for two nights; learning from them distorts the model. Criterion: at least 98\,\% of the source listings pass the plausibility rule of Section~\ref{sec:prep}.
+Further risks that we follow up without a card: \emph{price spiral}, a model trained on asking prices reproduces the market level, and suggestions could push prices up further in tight housing markets; \emph{automation bias}, hosts may accept a suggestion without checking it, so the service should show a range and the main reasons; \emph{outdated data}, the data is one snapshot, so prices drift and the model needs monitoring (Section~6 of the final report); \emph{privacy}, coordinates point to private homes, so we publish no maps at listing level.
+
+\begin{table}[t]
+\caption{Objectives, risks, success criteria and evaluation metrics from the T4B drawing (1b--1f). All metrics are measured on the test data, except the share of plausible prices (Data Cleaning).}\label{tab:bu}
+\small
+\begin{tabular}{@{}L{0.32\columnwidth}L{0.30\columnwidth}L{0.27\columnwidth}@{}}
+\toprule
+Card & Success criterion & Metric, threshold \\
+\midrule
+Business objective: help hosts set fair prices & most suggestions close to the market price & share within $\pm$25\,\% $\geq$ 60\,\% \\
+Technical objective: predict the two-night price & model explains most price variation & $R^2$ (log price) $\geq$ 0.6 \\
+ & small typical price error & MdAPE $\leq$ 25\,\% \\
+Risk: unequal errors across cities (impact medium, likelihood high) & similar error in every city & city error gap $\leq$ 10 pp \\
+Risk: implausible prices in the data (impact medium, likelihood medium) & few implausible prices & share of plausible prices $\geq$ 98\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Data Understanding (Responsible: A)}\label{sec:du}
-\todoA{2a--d attribute types, units, statistics, correlations, quality, figures. 2e--g sensitive attributes, bias, expert questions, needed preparation.}
+The cell \emph{Data Understanding} reads the 20 files and records, besides the data profile of the table (row count, missing and distinct values, minimum, maximum, mean, median and standard deviation of every column), our interpretation as notes 2a--2g and the meaning of every column as \texttt{sc:variableMeasured}.
+
+\paragraph{Attribute types, units and semantics (2a).}
+Table~\ref{tab:attributes} lists the 21 attributes: 19 from the files plus \texttt{city} and \texttt{day\_type}, which only exist as parts of the file names. The data mixes a continuous target, distances, location indices and coordinates, counts, ordinal ratings, flags and nominal attributes. The four indices measure how many attractions and restaurants are near the listing; the \texttt{*\_norm} versions are rescaled to a maximum of 100 within each city, so they compare locations inside a city, while the raw indices also compare across cities.
+
+\begin{table}[t]
+\caption{The 21 attributes for 51{,}707 listings (2a). Ranges as observed; type: c = continuous, o = ordinal, n = count, b = binary, nom = nominal.}\label{tab:attributes}
+\footnotesize
+\begin{tabular}{@{}L{0.30\columnwidth}L{0.06\columnwidth}L{0.17\columnwidth}L{0.32\columnwidth}@{}}
+\toprule
+Attribute & Type & Unit, range & Meaning \\
+\midrule
+\texttt{realSum} (target) & c & EUR, 35--18{,}545 & price for 2 guests, 2 nights \\
+\texttt{room\_type} & nom & 3 values & entire home/apt, private or shared room \\
+\texttt{room\_shared}, \texttt{room\_private} & b & -- & repeat \texttt{room\_type} \\
+\texttt{person\_capacity} & n & guests, 2--6 & maximum number of guests \\
+\texttt{bedrooms} & n & 0--10 & 0 = studio \\
+\texttt{host\_is\_superhost} & b & -- & host has superhost status \\
+\texttt{multi}, \texttt{biz} & b & -- & host offers 2--4 / more than 4 listings \\
+\texttt{cleanliness\_rating} & o & 2--10 & guests' cleanliness rating \\
+\texttt{guest\_satisfaction\_\allowbreak overall} & o & 20--100 & overall guest rating \\
+\texttt{dist} & c & km, 0.02--25.3 & distance to the city centre \\
+\texttt{metro\_dist} & c & km, 0--14.3 & distance to nearest metro station \\
+\texttt{attr\_index}, \texttt{rest\_index} & c & index & attractions / restaurants nearby \\
+\texttt{attr\_index\_norm}, \texttt{rest\_index\_norm} & c & 0--100 & same, rescaled per city \\
+\texttt{lat}, \texttt{lng} & c & degree & location as published by Airbnb \\
+\texttt{city} & nom & 10 values & from the file name \\
+\texttt{day\_type} & b & -- & weekdays or weekends file \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Statistical properties and correlations (2b).}
+The price ranges from 35 to 18{,}545\,EUR with a median of 211 and a mean of 280\,EUR; 99\,\% of the listings cost at most 1{,}161\,EUR. With a skewness of 21.4 the price is strongly right-skewed; its logarithm has a skewness of 0.71. Weekend offers are only slightly more expensive than weekday offers (median 216 vs.\ 207\,EUR).
+Figure~\ref{fig:corr} shows the Spearman correlations (rank based, so robust to the skewed price). Over all listings the price rises with the attraction index ($\rho = +0.49$ for the city-normalised, $+0.38$ for the raw index), the restaurant index ($+0.31$/$+0.33$), the capacity ($+0.30$) and the number of bedrooms ($+0.23$), and it is lower for private rooms ($-0.33$). Ratings hardly matter ($+0.01$). Attraction and restaurant index are almost the same information ($\rho = 0.94$); the two ratings correlate with each other ($0.6$) but not with the price.
+Pooled correlations can hide effects that differ between cities, so we also computed them within each city: capacity ($+0.52$, median over the cities) and bedrooms ($+0.36$) matter more inside a city than across cities, and the distance to the centre changes most ($-0.06$ pooled, between $-0.22$ and $-0.44$ within the cities, see 2d).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_du_correlations.png}
+\caption{Spearman correlations of the numeric and binary attributes over all 51{,}707 listings (red positive, blue negative); cells with $|\rho| \geq 0.4$ are labelled. Coordinates are left out, because they only make sense within a city.}\label{fig:corr}
+\end{figure}
+
+\paragraph{Data quality (2c).}
+\emph{Completeness:} no missing values and no identical rows. The table looks pre-filtered by the authors (for example, no listing lacks ratings); whether and which listings they left out is not documented in the files.
+\emph{Dependent rows:} 38{,}927 rows (75\,\%) share city, coordinates, room type, capacity, bedrooms and superhost status with another row: the same flat is offered once in the weekdays and once in the weekends file. Rows are therefore not independent, and the train/validation/test split must keep the rows of one flat together; otherwise the test data contains near copies of training rows.
+\emph{Plausibility and outliers:} 46 listings lie above the far-out fence ($Q_3 + 3\,\mathrm{IQR}$) of the log price over all cities (3{,}174\,EUR). The most expensive are an entire flat for two guests in Athens at 18{,}545\,EUR, one in Paris at 16{,}446\,EUR and a flat for three guests in London at 15{,}500\,EUR for two nights: input errors or placeholder prices rather than market prices. 378 listings have an overall rating below 60 of 100, and 4{,}485 have 0 bedrooms (studios); both are plausible. The capacity never is below 2, which fits prices collected for two guests.
+\emph{Uneven distributions and redundancy:} ratings cluster at the top of their scale (88\,\% have a cleanliness rating of 9 or 10, 77\,\% an overall rating of at least 90), so they separate listings only weakly. \texttt{room\_shared} and \texttt{room\_private} agree with \texttt{room\_type} in every row; \texttt{multi} and \texttt{biz} are never both 1, so together they code three host sizes.
+
+\paragraph{Visual exploration and hypotheses (2d).}
+Figure~\ref{fig:cities} shows how unequal the cities are, in size (2{,}080 listings in Amsterdam, 9{,}993 in London) and in price level: \emph{H2, the city sets the price level}, holds; a median entire home costs 133\,EUR in Athens and 615\,EUR in Amsterdam, and in every city it costs more than a private room. Shared rooms are rare and not always the cheapest option (Athens, Budapest).
+Figure~\ref{fig:distance} tests \emph{H1, listings near the centre are more expensive}. Relative to the median price of its own city, a listing within 1\,km of the centre costs 1.15 times as much, one further than 8\,km 0.69 times, and the rank correlation of price and distance is negative in every city ($-0.22$ to $-0.44$). Over all cities it is only $-0.06$: the differences between the city price levels are much larger than the gradient inside a city and hide it, so a model needs city and location together. \emph{H3, guests pay for good ratings}, is weak: within the cities the correlation of the overall rating with the price is $+0.10$ (median).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_du_cities.png}
+\caption{Left: listings per city. Right: median price for two nights per city and room type. Cities are sorted by their overall median price.}\label{fig:cities}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_du_distance.png}
+\caption{Price relative to the median price of the listing's city, by distance to the city centre. Grey: median of each city (a line ends where a city has no listings that far out); blue: median over all listings.}\label{fig:distance}
+\end{figure}
+
+\paragraph{Ethically sensitive attributes, minorities and imbalance (2e).}
+The data contains no personal attributes of hosts or guests (no names, gender, age or origin). The host attributes (superhost 26\,\%, \texttt{multi} 29\,\%, \texttt{biz} 35\,\% of the listings) describe the host's business, not a protected group. The coordinates point to private homes and could identify a flat together with other sources; we use them only as model input. \texttt{city} stands for country and income level and is the attribute along which unequal treatment is most likely, so it is our protected attribute for the bias analysis (risk card \emph{Unequal errors across cities}).
+Underrepresented groups: shared rooms (366 listings, 0.7\,\%, 10 to 94 per city), listings with five or more bedrooms (26), and the smaller cities: London and Rome together hold 37\,\% of the rows and dominate any pooled error. Consequence for evaluation: errors per city and per room type and their unweighted mean (macro) next to the pooled (micro) error. We do not over- or under-sample, because the target is continuous and every city has more than 2{,}000 listings.
+
+\paragraph{Further risks of bias and questions for an expert (2f).}
+(1) \emph{Selection bias:} the files show offers for one specific two-night stay, so flats already booked for these dates are presumably missing, and listings without ratings seem to be excluded. (2) \emph{Temporal bias:} one snapshot, so the season and events of the collection dates are built into the prices. (3) Asking prices, not prices actually paid. (4) Rating inflation (2c). (5) London and Budapest use GBP and HUF; whether Airbnb showed EUR or the prices were converted, and at which rate, is not documented.
+Questions we would ask the data authors or an Airbnb market analyst: On which dates and with which search settings were the listings collected? Does \texttt{realSum} include cleaning fees, service fees and taxes? How were London and Budapest prices converted to EUR? How are the attraction and restaurant indices computed, and from which source? Which listings were left out? Are the coordinates shifted by Airbnb for privacy? Are prices above 5{,}000\,EUR for two nights real offers or errors?
+
+\paragraph{Required data preparation (2g).}
+(1) Model $\ln$ \texttt{realSum} instead of \texttt{realSum}; (2) a plausibility rule for extreme prices, per city because the price levels differ; (3) remove the redundant \texttt{room\_shared} and \texttt{room\_private}, and check whether raw and normalised indices are both needed; (4) encode \texttt{room\_type} and \texttt{city} as dummies and the flags as 0/1; (5) derive a listing identifier so that the weekday and weekend rows of a flat stay on the same side of the split; (6) no imputation and no de-duplication of rows; (7) evaluate per city and per room type. Section~\ref{sec:prep} implements (1)--(6).
 
 \section{Data Preparation (Responsible: B)}\label{sec:prep}
 All steps run in the notebook cells \emph{Data Cleaning} and \emph{Feature Engineering}; their traces record the inputs, outputs with SHA-256 fingerprints, the data profile of every table and our reasons as \texttt{rdfs:comment}. Table~\ref{tab:prep} summarises what was applied.
