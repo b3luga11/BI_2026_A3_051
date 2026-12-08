@@ -1,0 +1,629 @@
+{
+ "class": "GraphLinksModel",
+ "modelData": {
+  "boxologyId": "0b1a3e51-0510-4a51-9a51-051airbnb051",
+  "boxologyLabel": "Airbnb Price Prediction",
+  "crispDm": {
+   "projectName": "Airbnb Price Prediction",
+   "group": "051",
+   "studentIdA": "12217908",
+   "studentIdB": "12318979",
+   "datasets": [
+    {
+     "box": "d0",
+     "name": "airbnb_prices_european_cities",
+     "url": "https://zenodo.org/records/4446043",
+     "description": "Gyodi and Nawaro (2021): 51,707 Airbnb listings in ten European cities, weekday and weekend offers, 20 CSV files (one per city and day type), packed unchanged into one zip.",
+     "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "profileMetrics": [
+    "rowCount",
+    "missingValues",
+    "distinctValues",
+    "minimum",
+    "maximum",
+    "mean",
+    "median",
+    "standardDeviation"
+   ]
+  }
+ },
+ "nodeDataArray": [
+  {
+   "key": "d0",
+   "name": "Data",
+   "type": "Data",
+   "label": "Airbnb Europe Files",
+   "loc": "-175 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p1",
+   "name": "Process",
+   "type": "Process",
+   "label": "Data Understanding",
+   "loc": "0 0",
+   "shape": "RoundedRectangle",
+   "color": "#e6e6e6",
+   "stroke": "#6b6b6b",
+   "parameter1": 10
+  },
+  {
+   "key": "d1",
+   "name": "Data",
+   "type": "Data",
+   "label": "Raw Listings",
+   "loc": "175 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p2",
+   "name": "Transform",
+   "type": "Transform",
+   "label": "Data Cleaning",
+   "loc": "350 0",
+   "shape": "RoundedRectangle",
+   "color": "#fbf1b0ff",
+   "stroke": "#B8A600",
+   "parameter1": 10
+  },
+  {
+   "key": "d2",
+   "name": "Data",
+   "type": "Data",
+   "label": "Clean Listings",
+   "loc": "525 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p3",
+   "name": "Engineer",
+   "type": "Engineer",
+   "label": "Feature Engineering",
+   "loc": "700 0",
+   "shape": "RoundedRectangle",
+   "color": "#f6d6cf",
+   "stroke": "#b85068",
+   "parameter1": 10
+  },
+  {
+   "key": "d3",
+   "name": "Data",
+   "type": "Data",
+   "label": "Feature Table",
+   "loc": "875 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p4",
+   "name": "Transform",
+   "type": "Transform",
+   "label": "Data Splitting",
+   "loc": "1050 0",
+   "shape": "RoundedRectangle",
+   "color": "#fbf1b0ff",
+   "stroke": "#B8A600",
+   "parameter1": 10
+  },
+  {
+   "key": "d4",
+   "name": "Data",
+   "type": "Data",
+   "label": "Train Data",
+   "loc": "1225 -120",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "d5",
+   "name": "Data",
+   "type": "Data",
+   "label": "Validation Data",
+   "loc": "1225 0",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "d6",
+   "name": "Data",
+   "type": "Data",
+   "label": "Test Data",
+   "loc": "1225 120",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p5",
+   "name": "Train",
+   "type": "Train",
+   "label": "Model Training",
+   "loc": "1400 -60",
+   "shape": "RoundedRectangle",
+   "color": "#ffc2a0",
+   "stroke": "#c05f30",
+   "parameter1": 10
+  },
+  {
+   "key": "m1",
+   "name": "Model",
+   "type": "Model",
+   "label": "Price Model",
+   "loc": "1575 -60",
+   "shape": "Hexagon",
+   "color": "#edd3f3ff",
+   "stroke": "#8B4F8B",
+   "parameter1": 1
+  },
+  {
+   "key": "p6",
+   "name": "Deduce",
+   "type": "Deduce",
+   "label": "Model Evaluation",
+   "loc": "1750 60",
+   "shape": "RoundedRectangle",
+   "color": "#ffcdcd",
+   "stroke": "#4c003bff",
+   "parameter1": 10
+  },
+  {
+   "key": "d7",
+   "name": "Data",
+   "type": "Data",
+   "label": "Test Predictions",
+   "loc": "1925 60",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p7",
+   "name": "Deduce",
+   "type": "Deduce",
+   "label": "Bias Analysis",
+   "loc": "2100 60",
+   "shape": "RoundedRectangle",
+   "color": "#ffcdcd",
+   "stroke": "#4c003bff",
+   "parameter1": 10
+  },
+  {
+   "key": "d8",
+   "name": "Data",
+   "type": "Data",
+   "label": "Bias Report",
+   "loc": "2275 60",
+   "shape": "Rectangle",
+   "color": "#c4e8ffff",
+   "stroke": "#1E5F8B"
+  },
+  {
+   "key": "p8",
+   "name": "Process",
+   "type": "Process",
+   "label": "Deployment Review",
+   "loc": "2450 60",
+   "shape": "RoundedRectangle",
+   "color": "#e6e6e6",
+   "stroke": "#6b6b6b",
+   "parameter1": 10
+  },
+  {
+   "key": "bo",
+   "name": "Context",
+   "type": "Context",
+   "label": "Help hosts set fair prices",
+   "loc": "0 300",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "A host-support service suggests a two-night price for new Airbnb listings in ten European cities",
+   "size": "190 NaN",
+   "contextType": "BusinessObjective"
+  },
+  {
+   "key": "sc1",
+   "name": "Context",
+   "type": "Context",
+   "label": "Most suggestions close to the market price",
+   "loc": "300 300",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "At least 60 % of suggested prices lie within 25 % of the real price",
+   "size": "190 NaN",
+   "contextType": "SuccessCriteria"
+  },
+  {
+   "key": "em1",
+   "name": "Context",
+   "type": "Context",
+   "label": "Share Within 25 Percent",
+   "loc": "600 300",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Share of test listings whose predicted price is within 25 % of the real price",
+   "size": "190 NaN",
+   "contextType": "EvaluationMetric",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "60",
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "key": "to",
+   "name": "Context",
+   "type": "Context",
+   "label": "Predict the two-night price",
+   "loc": "0 480",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Regression of realSum (EUR, two guests, two nights) from listing features",
+   "size": "190 NaN",
+   "contextType": "TechnicalObjective"
+  },
+  {
+   "key": "sc2",
+   "name": "Context",
+   "type": "Context",
+   "label": "Model explains most price variation",
+   "loc": "300 480",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "R2 on the log price of the test data of at least 0.6",
+   "size": "190 NaN",
+   "contextType": "SuccessCriteria"
+  },
+  {
+   "key": "em2",
+   "name": "Context",
+   "type": "Context",
+   "label": "R2 Log Price",
+   "loc": "600 480",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Coefficient of determination on log(realSum), test data",
+   "size": "190 NaN",
+   "contextType": "EvaluationMetric",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "0.6",
+     "unit": ""
+    }
+   ]
+  },
+  {
+   "key": "sc3",
+   "name": "Context",
+   "type": "Context",
+   "label": "Small typical price error",
+   "loc": "300 640",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Median absolute percentage error of at most 25 %",
+   "size": "190 NaN",
+   "contextType": "SuccessCriteria"
+  },
+  {
+   "key": "em3",
+   "name": "Context",
+   "type": "Context",
+   "label": "Median Absolute Percentage Error",
+   "loc": "600 640",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Median of abs(predicted - real) / real on the test data",
+   "size": "190 NaN",
+   "contextType": "EvaluationMetric",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "25",
+     "unit": "%",
+     "op": "<="
+    }
+   ]
+  },
+  {
+   "key": "rk1",
+   "name": "Risk",
+   "type": "Risk",
+   "label": "Unequal errors across cities",
+   "loc": "0 800",
+   "shape": "Rectangle",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "category": "beamCard",
+   "subtext": "Protected attribute: city. Hosts in some cities could get systematically worse suggestions",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#impact",
+     "label": "impact",
+     "datatype": "xsd:string",
+     "value": "Medium"
+    },
+    {
+     "iri": "http://w3id.org/beam/core#likelihood",
+     "label": "likelihood",
+     "datatype": "xsd:string",
+     "value": "High"
+    }
+   ]
+  },
+  {
+   "key": "sc4",
+   "name": "Context",
+   "type": "Context",
+   "label": "Similar error in every city",
+   "loc": "300 800",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Gap between the worst and the best city MdAPE of at most 10 percentage points",
+   "size": "190 NaN",
+   "contextType": "SuccessCriteria"
+  },
+  {
+   "key": "em4",
+   "name": "Context",
+   "type": "Context",
+   "label": "City Error Gap",
+   "loc": "600 800",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Max minus min of the per-city median absolute percentage error",
+   "size": "190 NaN",
+   "contextType": "EvaluationMetric",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "10",
+     "unit": "%",
+     "op": "<="
+    }
+   ]
+  },
+  {
+   "key": "rk2",
+   "name": "Risk",
+   "type": "Risk",
+   "label": "Implausible prices in the data",
+   "loc": "0 960",
+   "shape": "Rectangle",
+   "color": "#fff3e0",
+   "stroke": "#fb8c00",
+   "category": "beamCard",
+   "subtext": "Extreme realSum values (up to 18,545 EUR) can distort training",
+   "size": "190 NaN",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#impact",
+     "label": "impact",
+     "datatype": "xsd:string",
+     "value": "Medium"
+    },
+    {
+     "iri": "http://w3id.org/beam/core#likelihood",
+     "label": "likelihood",
+     "datatype": "xsd:string",
+     "value": "Medium"
+    }
+   ]
+  },
+  {
+   "key": "sc5",
+   "name": "Context",
+   "type": "Context",
+   "label": "Few implausible prices",
+   "loc": "300 960",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "At least 98 % of the listings keep a plausible price after cleaning",
+   "size": "190 NaN",
+   "contextType": "SuccessCriteria"
+  },
+  {
+   "key": "em5",
+   "name": "Context",
+   "type": "Context",
+   "label": "Share of Plausible Prices",
+   "loc": "600 960",
+   "shape": "Rectangle",
+   "color": "#f5f5f5",
+   "stroke": "#757575",
+   "category": "beamCard",
+   "subtext": "Share of listings kept by the plausibility rule in Data Cleaning",
+   "size": "190 NaN",
+   "contextType": "EvaluationMetric",
+   "props": [
+    {
+     "iri": "http://w3id.org/beam/core#threshold",
+     "label": "threshold",
+     "datatype": "xsd:decimal",
+     "value": "98",
+     "unit": "%"
+    }
+   ]
+  }
+ ],
+ "linkDataArray": [
+  {
+   "from": "d0",
+   "to": "p1"
+  },
+  {
+   "from": "p1",
+   "to": "d1"
+  },
+  {
+   "from": "d1",
+   "to": "p2"
+  },
+  {
+   "from": "p2",
+   "to": "d2"
+  },
+  {
+   "from": "d2",
+   "to": "p3"
+  },
+  {
+   "from": "p3",
+   "to": "d3"
+  },
+  {
+   "from": "d3",
+   "to": "p4"
+  },
+  {
+   "from": "p4",
+   "to": "d4"
+  },
+  {
+   "from": "p4",
+   "to": "d5"
+  },
+  {
+   "from": "p4",
+   "to": "d6"
+  },
+  {
+   "from": "d4",
+   "to": "p5"
+  },
+  {
+   "from": "d5",
+   "to": "p5"
+  },
+  {
+   "from": "p5",
+   "to": "m1"
+  },
+  {
+   "from": "m1",
+   "to": "p6"
+  },
+  {
+   "from": "d6",
+   "to": "p6"
+  },
+  {
+   "from": "d4",
+   "to": "p6"
+  },
+  {
+   "from": "p6",
+   "to": "d7"
+  },
+  {
+   "from": "d7",
+   "to": "p7"
+  },
+  {
+   "from": "p7",
+   "to": "d8"
+  },
+  {
+   "from": "d8",
+   "to": "p8"
+  },
+  {
+   "from": "bo",
+   "to": "sc1",
+   "category": "annotation"
+  },
+  {
+   "from": "sc1",
+   "to": "em1",
+   "category": "annotation"
+  },
+  {
+   "from": "to",
+   "to": "bo",
+   "category": "annotation"
+  },
+  {
+   "from": "to",
+   "to": "sc2",
+   "category": "annotation"
+  },
+  {
+   "from": "sc2",
+   "to": "em2",
+   "category": "annotation"
+  },
+  {
+   "from": "to",
+   "to": "sc3",
+   "category": "annotation"
+  },
+  {
+   "from": "sc3",
+   "to": "em3",
+   "category": "annotation"
+  },
+  {
+   "from": "rk1",
+   "to": "sc4",
+   "category": "annotation"
+  },
+  {
+   "from": "sc4",
+   "to": "em4",
+   "category": "annotation"
+  },
+  {
+   "from": "rk2",
+   "to": "sc5",
+   "category": "annotation"
+  },
+  {
+   "from": "sc5",
+   "to": "em5",
+   "category": "annotation"
+  }
+ ]
+}

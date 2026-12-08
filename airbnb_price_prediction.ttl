@@ -1,0 +1,249 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr051/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "Airbnb Price Prediction"@en ;
+    beam:hasBusinessObjective res:helpHostsSetFairPrices ;
+    beam:hasStakeholder res:student_a,
+        res:student_b ;
+    beam:hasSystem res:bi2025_pipeline ;
+    bi:groupNumber "051" ;
+    bi:hasStudent res:student_a,
+        res:student_b .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Airbnb Price Prediction"@en ;
+    beam:hasData res:airbnbEuropeFiles,
+        res:biasReport,
+        res:cleanListings,
+        res:featureTable,
+        res:rawListings,
+        res:testData,
+        res:testPredictions,
+        res:trainData,
+        res:validationData ;
+    beam:hasModel res:priceModel ;
+    beam:hasProcess res:biasAnalysis,
+        res:dataCleaning,
+        res:dataSplitting,
+        res:dataUnderstanding,
+        res:deploymentReview,
+        res:featureEngineering,
+        res:modelEvaluation,
+        res:modelTraining ;
+    beam:hasTechnicalObjective res:predictTheTwoNightPrice ;
+    beam:hasTechnicalRisk res:implausiblePricesInTheData,
+        res:unequalErrorsAcrossCities ;
+    beam:profileMetric beam:distinctValues,
+        beam:maximum,
+        beam:mean,
+        beam:median,
+        beam:minimum,
+        beam:missingValues,
+        beam:rowCount,
+        beam:standardDeviation .
+
+res:cityErrorGap a beam:EvaluationMetric ;
+    rdfs:label "City Error Gap"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 10.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Max minus min of the per-city median absolute percentage error"@en .
+
+res:fewImplausiblePrices a beam:SuccessCriteria ;
+    rdfs:label "Few implausible prices"@en ;
+    beam:evaluationMetric res:shareOfPlausiblePrices ;
+    rdfs:comment "At least 98 % of the listings keep a plausible price after cleaning"@en .
+
+res:implausiblePricesInTheData a beamr:Risk ;
+    rdfs:label "Implausible prices in the data"@en ;
+    beam:impact "Medium" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:fewImplausiblePrices ;
+    rdfs:comment "Extreme realSum values (up to 18,545 EUR) can distort training"@en .
+
+res:medianAbsolutePercentageError a beam:EvaluationMetric ;
+    rdfs:label "Median Absolute Percentage Error"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 25.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Median of abs(predicted - real) / real on the test data"@en .
+
+res:modelExplainsMostPriceVariation a beam:SuccessCriteria ;
+    rdfs:label "Model explains most price variation"@en ;
+    beam:evaluationMetric res:r2LogPrice ;
+    rdfs:comment "R2 on the log price of the test data of at least 0.6"@en .
+
+res:mostSuggestionsCloseToTheMarketPrice a beam:SuccessCriteria ;
+    rdfs:label "Most suggestions close to the market price"@en ;
+    beam:evaluationMetric res:shareWithin25Percent ;
+    rdfs:comment "At least 60 % of suggested prices lie within 25 % of the real price"@en .
+
+res:predictTheTwoNightPrice a beam:TechnicalObjective ;
+    rdfs:label "Predict the two-night price"@en ;
+    beam:contributesTo res:helpHostsSetFairPrices ;
+    beam:successCriteria res:modelExplainsMostPriceVariation,
+        res:smallTypicalPriceError ;
+    rdfs:comment "Regression of realSum (EUR, two guests, two nights) from listing features"@en .
+
+res:r2LogPrice a beam:EvaluationMetric ;
+    rdfs:label "R2 Log Price"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 0.6 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:comment "Coefficient of determination on log(realSum), test data"@en .
+
+res:shareOfPlausiblePrices a beam:EvaluationMetric ;
+    rdfs:label "Share of Plausible Prices"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 98.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of listings kept by the plausibility rule in Data Cleaning"@en .
+
+res:shareWithin25Percent a beam:EvaluationMetric ;
+    rdfs:label "Share Within 25 Percent"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 60.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of test listings whose predicted price is within 25 % of the real price"@en .
+
+res:similarErrorInEveryCity a beam:SuccessCriteria ;
+    rdfs:label "Similar error in every city"@en ;
+    beam:evaluationMetric res:cityErrorGap ;
+    rdfs:comment "Gap between the worst and the best city MdAPE of at most 10 percentage points"@en .
+
+res:smallTypicalPriceError a beam:SuccessCriteria ;
+    rdfs:label "Small typical price error"@en ;
+    beam:evaluationMetric res:medianAbsolutePercentageError ;
+    rdfs:comment "Median absolute percentage error of at most 25 %"@en .
+
+res:unequalErrorsAcrossCities a beamr:Risk ;
+    rdfs:label "Unequal errors across cities"@en ;
+    beam:impact "Medium" ;
+    beam:likelihood "High" ;
+    beam:successCriteria res:similarErrorInEveryCity ;
+    rdfs:comment "Protected attribute: city. Hosts in some cities could get systematically worse suggestions"@en .
+
+res:airbnbEuropeFiles a beam:Data,
+        sc:Dataset ;
+    rdfs:label "Airbnb Europe Files"@en ;
+    beam:usedBy res:dataUnderstanding ;
+    sc:description "Gyodi and Nawaro (2021): 51,707 Airbnb listings in ten European cities, weekday and weekend offers, 20 CSV files (one per city and day type), packed unchanged into one zip."@en ;
+    sc:license <https://creativecommons.org/licenses/by/4.0/> ;
+    sc:name "airbnb_prices_european_cities"@en ;
+    sc:url <https://zenodo.org/records/4446043> .
+
+res:deploymentReview a beam:Process ;
+    rdfs:label "Deployment Review"@en ;
+    beam:use res:biasReport .
+
+res:helpHostsSetFairPrices a beam:BusinessObjective ;
+    rdfs:label "Help hosts set fair prices"@en ;
+    beam:successCriteria res:mostSuggestionsCloseToTheMarketPrice ;
+    rdfs:comment "A host-support service suggests a two-night price for new Airbnb listings in ten European cities"@en .
+
+res:student_a a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student A"@en ;
+    bi:studentId "12217908" ;
+    bi:studentRole bi:StudentA .
+
+res:student_b a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student B"@en ;
+    bi:studentId "12318979" ;
+    bi:studentRole bi:StudentB .
+
+res:biasAnalysis a beam:Infer ;
+    rdfs:label "Bias Analysis"@en ;
+    beam:produce res:biasReport ;
+    beam:use res:testPredictions .
+
+res:biasReport a beam:Data ;
+    rdfs:label "Bias Report"@en ;
+    beam:producedBy res:biasAnalysis ;
+    beam:usedBy res:deploymentReview .
+
+res:cleanListings a beam:Data ;
+    rdfs:label "Clean Listings"@en ;
+    beam:producedBy res:dataCleaning ;
+    beam:usedBy res:featureEngineering .
+
+res:dataCleaning a beam:Transform ;
+    rdfs:label "Data Cleaning"@en ;
+    beam:produce res:cleanListings ;
+    beam:use res:rawListings .
+
+res:dataUnderstanding a beam:Process ;
+    rdfs:label "Data Understanding"@en ;
+    beam:produce res:rawListings ;
+    beam:use res:airbnbEuropeFiles .
+
+res:featureEngineering a beam:Engineer ;
+    rdfs:label "Feature Engineering"@en ;
+    beam:produce res:featureTable ;
+    beam:use res:cleanListings .
+
+res:featureTable a beam:Data ;
+    rdfs:label "Feature Table"@en ;
+    beam:producedBy res:featureEngineering ;
+    beam:usedBy res:dataSplitting .
+
+res:priceModel a beam:Model ;
+    rdfs:label "Price Model"@en ;
+    beam:producedBy res:modelTraining ;
+    beam:usedBy res:modelEvaluation .
+
+res:rawListings a beam:Data ;
+    rdfs:label "Raw Listings"@en ;
+    beam:producedBy res:dataUnderstanding ;
+    beam:usedBy res:dataCleaning .
+
+res:testData a beam:Data ;
+    rdfs:label "Test Data"@en ;
+    beam:producedBy res:dataSplitting ;
+    beam:usedBy res:modelEvaluation .
+
+res:testPredictions a beam:Data ;
+    rdfs:label "Test Predictions"@en ;
+    beam:producedBy res:modelEvaluation ;
+    beam:usedBy res:biasAnalysis .
+
+res:validationData a beam:Data ;
+    rdfs:label "Validation Data"@en ;
+    beam:producedBy res:dataSplitting ;
+    beam:usedBy res:modelTraining .
+
+res:modelTraining a beam:Train ;
+    rdfs:label "Model Training"@en ;
+    beam:produce res:priceModel ;
+    beam:use res:trainData,
+        res:validationData .
+
+res:trainData a beam:Data ;
+    rdfs:label "Train Data"@en ;
+    beam:producedBy res:dataSplitting ;
+    beam:usedBy res:modelEvaluation,
+        res:modelTraining .
+
+res:dataSplitting a beam:Transform ;
+    rdfs:label "Data Splitting"@en ;
+    beam:produce res:testData,
+        res:trainData,
+        res:validationData ;
+    beam:use res:featureTable .
+
+res:modelEvaluation a beam:Infer ;
+    rdfs:label "Model Evaluation"@en ;
+    beam:produce res:testPredictions ;
+    beam:use res:priceModel,
+        res:testData,
+        res:trainData .
+

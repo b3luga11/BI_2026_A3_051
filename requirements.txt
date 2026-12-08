@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+rdflib
+requests
+jupyterlab
+starvers @ git+https://github.com/AllStarsAT/starvers.git

@@ -1,0 +1,82 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false}
+\usepackage{booktabs}
+\graphicspath{{../figures/}}
+\newcommand{\todoA}[1]{\textcolor{red}{[A: #1]}}
+\newcommand{\todoB}[1]{\textcolor{blue}{[B: #1]}}
+
+\begin{document}
+\title{Airbnb Price Prediction in Ten European Cities}
+\subtitle{BI 2026, Assignment 3 (Data Analytics), Group 051}
+\author{Philipp Fischer (Student A)}
+\affiliation{\institution{TU Wien}\department{Student ID 12217908}\country{Austria}}
+\author{Hanno K\"ugler (Student B)}
+\affiliation{\institution{TU Wien}\department{Student ID 12318979}\country{Austria}}
+\renewcommand{\shortauthors}{Fischer (A), K\"ugler (B)}
+
+\begin{abstract}
+We follow CRISP-DM to predict the two-night price of Airbnb listings in ten European cities from the open data set of Gy\'odi and Nawaro~\cite{gyodi2021data}.
+The pipeline was drawn in Tool4Boxology; every run of every notebook cell is recorded as PROV-O trace in \texttt{provenance/}.
+In the notebook and its traces the students are \texttt{res:student\_a} and \texttt{res:student\_b}, because Tool4Boxology only accepts these stakeholder IRIs; A is Philipp Fischer, B is Hanno K\"ugler. Responsibilities follow the assignment: Section~\ref{sec:prep} and~\ref{sec:eval} Student B, Section~\ref{sec:model} Student A, Sections~\ref{sec:bu}, \ref{sec:du} Student A, Sections~\ref{sec:deploy} and~\ref{sec:summary} both.
+\end{abstract}
+\maketitle
+
+\section{Business Understanding (Responsible: A)}\label{sec:bu}
+\todoA{1a data source and scenario: host-support service that suggests a fair two-night price for new listings. 1b--e from the T4B cards (Table with objectives, success criteria, metrics, thresholds). 1f AI risks: unequal errors across cities, implausible prices.}
+
+\section{Data Understanding (Responsible: A)}\label{sec:du}
+\todoA{2a--d attribute types, units, statistics, correlations, quality, figures. 2e--g sensitive attributes, bias, expert questions, needed preparation.}
+
+\section{Data Preparation (Responsible: B)}\label{sec:prep}
+All steps run in the notebook cells \emph{Data Cleaning} and \emph{Feature Engineering}; their traces record the inputs, outputs with SHA-256 fingerprints, the data profile of every table and our reasons as \texttt{rdfs:comment}. Table~\ref{tab:prep} summarises what was applied.
+
+\begin{table}[t]
+\caption{Pre-processing applied (3a). Row counts from the trace of the Data Cleaning run.}\label{tab:prep}
+\small
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.62\columnwidth}@{}}
+\toprule
+Step & What and why \\
+\midrule
+Load & 20 CSV files (city $\times$ weekdays/weekends) read unchanged from one zip; \texttt{city} and \texttt{day\_type} taken from the file names. 51{,}707 listings. \\
+Check & 0 duplicate rows, 0 missing values: no imputation needed. \\
+Outliers & Log price outside the Tukey far-out fences ($Q_1 - 3\,\mathrm{IQR}$, $Q_3 + 3\,\mathrm{IQR}$) of the listing's own city: 66 listings (0.13\,\%) removed, all expensive (791 to 18{,}545\,EUR). \\
+Redundant columns & \texttt{room\_shared}, \texttt{room\_private} (one-to-one with \texttt{room\_type}). \texttt{attr\_index}, \texttt{rest\_index} stay next to their city-normalised versions, which are not perfectly correlated in every city. \\
+Target & \texttt{log\_price} $= \ln(\texttt{realSum})$: price is right-skewed, hosts think in relative errors. \\
+Encoding & one-hot \texttt{city\_*}, \texttt{room\_*}; \texttt{is\_weekend}; superhost as 0/1. \\
+Grouping & \texttt{listing\_id}: 38{,}862 rows belong to a flat offered more than once (weekday and weekend); the split must keep them together. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_cleaning_prices.png}
+\caption{Price for two nights per city (log scale, whiskers show the full range). Red points are the 66 listings outside the 3\,IQR fence of their city and were removed.}\label{fig:cleaning}
+\end{figure}
+
+\paragraph{Why per city and on the log scale (3a).}
+Figure~\ref{fig:cleaning} shows that the price level differs by a factor of about 3.5 between Athens (median 130\,EUR) and Amsterdam (460\,EUR). A single global cap would remove ordinary Amsterdam flats while keeping a 18{,}545\,EUR listing in Athens. On the log scale the city distributions are roughly symmetric, so Tukey fences work. The removed listings lie far above everything else in their city; whether they are input errors or special offers cannot be told from the data. The risk card \emph{Implausible prices in the data} asks that at least 98\,\% of the source listings pass the rule (99.87\,\% do); the metric does not prove that kept prices are correct, it guards against a heavily contaminated source and against a rule that is too strict.
+
+\paragraph{Considered, not applied (3b).}
+The milder 1.5\,IQR rule would remove 718 listings (1.4\,\%), including normal cheap private rooms. Winsorising would keep the extreme listings with an invented price. Listings with very low ratings (cleanliness 2, satisfaction 20) are rare but real and stay. Scaling and binning are left to modeling, because tree-based models do not need them; coordinates stay as a fine-grained location signal.
+
+\paragraph{Derived attributes (3c).}
+Applied: \texttt{log\_price}, \texttt{is\_weekend} and \texttt{listing\_id}; the cells were run a second time after \texttt{listing\_id} was added (both runs are in \texttt{provenance/}). The last one matters most: without it, a random split puts the weekday row of a flat into the training data and its almost identical weekend row into the test data, which overstates performance. Not applied: price per guest or per bedroom (contain the target), bedrooms per guest (little beyond capacity and bedrooms), distance relative to the city median (absorbed by the city dummies), explicit city~$\times$~room interactions (left to the model).
+
+\paragraph{External data (3d).}
+Review counts, photos and amenities from Inside Airbnb; a hotel price index and an event calendar per city (weekend effect); OpenStreetMap points of interest instead of the given indices; Eurostat income and tourism figures to explain the level differences between cities; the season in which the data was scraped.
+
+\section{Modeling (Responsible: A)}\label{sec:model}
+\todoA{Final submission: 4a--g.}
+
+\section{Evaluation (Responsible: B)}\label{sec:eval}
+\todoB{Final submission: test results vs.\ median and city~$\times$~room baselines, state of the art~\cite{gyodi2021determinants,pittala2024unveiling,gangarapu2023predicting}, error by price band, success criteria, bias by city (protected attribute).}
+
+\section{Deployment (Responsible: A+B)}\label{sec:deploy}
+\todoA{Final submission.}
+
+\section{Summary (Responsible: A+B)}\label{sec:summary}
+\todoA{Final submission.}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
