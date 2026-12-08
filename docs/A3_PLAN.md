@@ -75,7 +75,8 @@ Punkte je Abschnitt stehen nicht in der Angabe ❓ (bekannt: A3 = 50 P gesamt, I
 | Run-ID | Wer | Was |
 |---|---|---|
 | `df20df5c039b` | B | erster Lauf Abschnitt 3, noch ohne `listing_id` |
-| `ce3ec730d8f5` | B | Abschnitt 3 final mit `listing_id`, Repo-PID und Lizenz per `s.add` |
+| `ce3ec730d8f5` | B | Abschnitt 3 mit `listing_id`, Repo-PID und Lizenz per `s.add` |
+| `ebe508af5b1d` | B | Abschnitt 3 nach dem blinden Prüfer (attr/rest_index bleiben, Notizen präziser, associatedWith in Initial data collection), Commit 977b21f |
 
 Beide lokal mit `BEAM_TRIPLESTORE=off`, also noch nicht im Kurs-Triplestore. Die Evaluation-Zellen wurden außerhalb des Repos mit einem Platzhalter-Modell getestet (nicht Teil der Provenance), damit sie im Jänner sofort laufen.
 
