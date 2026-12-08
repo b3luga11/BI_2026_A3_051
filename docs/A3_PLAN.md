@@ -18,11 +18,11 @@ Spätabgabe: +1 Woche mit −20 %.
 | # | Aufgabe | Wer | Frist | Aufwand | Status |
 |---|---|---|---|---|---|
 | 1 | Repo-Ordner, T4B-Zeichnung, Notebook-Export (`export_notebook.py`), Daten | B | ZA | 3 h | ✅ |
-| 2 | **Abschnitt 1 Business Understanding:** Karten in der Zeichnung prüfen/anpassen (Entwurf von B), Texte 1a–f für den Report | **A** | ZA | 2 h | ⏳ |
-| 3 | **Abschnitt 2 Data Understanding:** Zelle `01_dataUnderstanding` unter dem Loader, 2a–2g als `s.note()`, Plots, Report-Text | **A** | ZA | 4 h | ⏳ |
+| 2 | **Abschnitt 1 Business Understanding:** Karten in der Zeichnung prüfen/anpassen (Entwurf von B), Texte 1a–f für den Report | **A** | ZA | 2 h | ✅ Karten unverändert übernommen; Report-Text + Tabelle 1 |
+| 3 | **Abschnitt 2 Data Understanding:** Zelle `01_dataUnderstanding` unter dem Loader, 2a–2g als `s.note()`, Plots, Report-Text | **A** | ZA | 4 h | ✅ 14 Notizen + Run-Grund, `sc:variableMeasured` je Spalte, Abb. `fig_du_*.png`, Tabelle 2 |
 | 4 | **Abschnitt 3 Data Preparation:** `02_dataCleaning`, `03_featureEngineering` mit allen Notizen 3a–3d, Abbildung, Report-Text | **B** | ZA | 4 h | ✅ |
 | 5 | Report-Gerüst (ACM, LaTeX), ZIP-Skript, blinder Prüfer | B | ZA | 2 h | ✅ |
-| 6 | **Erst nach #3:** finaler Lauf für die Zwischenabgabe (**nicht Run All:** von oben bis inkl. `03_featureEngineering`, dann die Zelle „Compile results“; 04–08 brauchen das Modell, 06 würde sonst abbrechen und als Fehllauf in `provenance/` landen) (Abschnitt 3 baut auf 2 auf), ohne `BEAM_TRIPLESTORE=off`, Commit vorher pushen, damit `beam:gitCommit` den A3-Stand trägt; (mit Senden an den Triplestore), ZIP bauen, Upload | **A** | ZA | 0,5 h | ⏳ |
+| 6 | **Erst nach #3:** finaler Lauf für die Zwischenabgabe (**nicht Run All:** von oben bis inkl. `03_featureEngineering`, dann die Zelle „Compile results“; 04–08 brauchen das Modell, 06 würde sonst abbrechen und als Fehllauf in `provenance/` landen) (Abschnitt 3 baut auf 2 auf), ohne `BEAM_TRIPLESTORE=off`, Commit vorher pushen, damit `beam:gitCommit` den A3-Stand trägt; (mit Senden an den Triplestore), ZIP bauen, Upload | **A** | ZA | 0,5 h | 🟡 Lauf `56ce3e5b3801` gesendet, ZIP gebaut; Push + Upload offen |
 | 7 | **Abschnitt 4 Modeling:** `04_dataSplitting` (4c), `05_modelTraining` (4a, b, d–g), Tuning-Plot | **A** | EA | 6 h | ⏳ |
 | 8 | **Abschnitt 5 Evaluation:** `06_modelEvaluation`, `07_biasAnalysis`, Messwerte im Results-Cell (Code steht, läuft sobald das Modell da ist), Literatur 5b(i), Report-Text | **B** | EA | 4 h | 🟡 Code fertig, Text nach Modell |
 | 9 | **Abschnitt 6 Deployment:** `08_deploymentReview` (6a–d) | A+B | EA | 2 h | ⏳ |
@@ -50,10 +50,10 @@ Punkte je Abschnitt stehen nicht in der Angabe ❓ (bekannt: A3 = 50 P gesamt, I
 | 0 | Jede Zelle: `s.associatedWith(...)` wer es gemacht hat | in allen B-Zellen inkl. Initial data collection; A trägt in seinen Zellen `res:student_a` ein | A+B | 🟡 |
 | 0 | Neuläufe mit `s.note()` begründen (warum wurde neu gerechnet) · Alle Läufe dokumentiert, auch fehlgeschlagene; nichts aus `provenance/` löschen; Begründungen per `s.note()` | Ordner `provenance/<run id>/` wird mitcommittet | A+B | 🟡 |
 | 0 | Notebook in Git-Repo mit Lizenz + PID, per `s.add()` in der Provenance | `LICENSE.md` (Code MIT, Text/Abb. CC BY 4.0); Repo-URL + Lizenz per `s.add` im Loader. ❓ Repo ist privat und heißt noch DWH1 → Vorschlag: vor der Endabgabe umbenennen (`BI_2026_051`) und öffentlich schalten oder Zenodo-DOI | A (Owner) | 🟡 |
-| 1a–e | Datenquelle + Szenario, Business Objectives, Business Success Criteria, DM Goals, DM Success Criteria | T4B-Karten (Entwurf B) → Business-Understanding-Zelle; Text im Report | **A** | 🟡 Entwurf |
-| 1f | AI-Risiken + Kriterien, wie man sie vermeidet | Risk-Karten „Unequal errors across cities“, „Implausible prices“ mit Success Criteria + Metrik | **A** | 🟡 Entwurf |
-| 2a–d | Attributtypen/Einheiten/Semantik, Statistik + Korrelationen, Datenqualität, Visualisierung | Data Profile automatisch (8 Statistiken angehakt) + `s.note()` in `01_dataUnderstanding` | **A** | ⏳ |
-| 2e–g | Ethisch sensible Attribute, Minderheiten, Bias-Risiken, Fragen an Expert:innen, nötige Vorbereitung | `s.note()` in `01_dataUnderstanding` oder Initial data collection | **A** | ⏳ |
+| 1a–e | Datenquelle + Szenario, Business Objectives, Business Success Criteria, DM Goals, DM Success Criteria | T4B-Karten (Entwurf B) → Business-Understanding-Zelle; Text im Report | **A** | ✅ |
+| 1f | AI-Risiken + Kriterien, wie man sie vermeidet | Risk-Karten „Unequal errors across cities“, „Implausible prices“ mit Success Criteria + Metrik; weitere Risiken (Preisspirale, Automation Bias, veraltete Daten, Privatsphäre) nur im Report | **A** | ✅ |
+| 2a–d | Attributtypen/Einheiten/Semantik, Statistik + Korrelationen, Datenqualität, Visualisierung | Data Profile automatisch (8 Statistiken angehakt) + `s.note()` in `01_dataUnderstanding`, `sc:variableMeasured` je Spalte, 3 Abbildungen | **A** | ✅ |
+| 2e–g | Ethisch sensible Attribute, Minderheiten, Bias-Risiken, Fragen an Expert:innen, nötige Vorbereitung | `s.note()` in `01_dataUnderstanding` | **A** | ✅ |
 | 3a | Vorverarbeitung reproduzierbar | `02_dataCleaning` (Ausreißer-Regel, Spalten), `03_featureEngineering` (log-Ziel, Dummies, is_weekend) | **B** | ✅ |
 | 3b | Erwogen, aber nicht angewendet + Grund | `s.note("Considered, not applied …")` | **B** | ✅ |
 | 3c | Abgeleitete Attribute analysiert | `s.note("Derived attributes considered …")` | **B** | ✅ |
@@ -77,8 +77,10 @@ Punkte je Abschnitt stehen nicht in der Angabe ❓ (bekannt: A3 = 50 P gesamt, I
 | `df20df5c039b` | B | erster Lauf Abschnitt 3, noch ohne `listing_id` |
 | `ce3ec730d8f5` | B | Abschnitt 3 mit `listing_id`, Repo-PID und Lizenz per `s.add` |
 | `ebe508af5b1d` | B | Abschnitt 3 nach dem blinden Prüfer (attr/rest_index bleiben, Notizen präziser, associatedWith in Initial data collection), Commit 977b21f |
+| `4d9e6b1983cf` | A | Testlauf Abschnitte 1–3 mit Data Understanding 2a–2g, `BEAM_TRIPLESTORE=off`, Commit cbe281e (A-Code noch nicht committet) |
+| `56ce3e5b3801` | A | **finaler Lauf Zwischenabgabe**, an den Kurs-Triplestore gesendet (2953 Tripel), Commit 1dbb00f; Python 3.12.15 in `.venv` (Windows) |
 
-Beide lokal mit `BEAM_TRIPLESTORE=off`, also noch nicht im Kurs-Triplestore. Die Evaluation-Zellen wurden außerhalb des Repos mit einem Platzhalter-Modell getestet (nicht Teil der Provenance), damit sie im Jänner sofort laufen.
+Die ersten vier lokal mit `BEAM_TRIPLESTORE=off`, also nicht im Kurs-Triplestore; `56ce3e5b3801` ist gesendet. Die Evaluation-Zellen wurden außerhalb des Repos mit einem Platzhalter-Modell getestet (nicht Teil der Provenance), damit sie im Jänner sofort laufen.
 
 ## Laufen lassen
 
