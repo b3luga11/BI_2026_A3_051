@@ -14,7 +14,6 @@ We predict the price of an Airbnb listing for two guests and two nights (`realSu
 | `provenance/<run id>/` | PROV-O trace of every run, never delete anything here |
 | `figures/` | figures the cells write, used in the report |
 | `report/` | ACM report (LaTeX) |
-| `docs/A3_PLAN.md` | who does what, deadlines, checklist, decisions |
 | `export_notebook.py` | re-export the notebook after the drawing changed, keeping our code |
 | `build_zip.py` | build and check the submission ZIP |
 
