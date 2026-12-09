@@ -1,0 +1,321 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{Airbnb Price Prediction}
+\subtitle{CRISP-DM project report}
+\author{Student A}
+\affiliation{\department{Student ID 12217908}\country{}}
+\author{Student B}
+\affiliation{\department{Student ID 12318979}\country{}}
+\renewcommand{\shortauthors}{Student A and Student B}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{9faf3a693b2c}. The run executed 5 notebook cells without errors. 1 of 1 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & Airbnb Price Prediction (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12217908) and Student B (12318979), group 051 \\
+Run & \texttt{9faf3a693b2c} \\
+Execution bundle & \texttt{provenance/\allowbreak{}9faf3a693b2c/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (2,950 triples) \\
+Generated & 2026-12-09 15:14:41+01:00 \\
+Git commit & \texttt{20ab8836\allowbreak{}1398d776\allowbreak{}95794c6e\allowbreak{}88f6858e\allowbreak{}0e174f43} \\
+Environment & Python 3.12.15 on macOS-27.2.1-arm64-arm-64bit \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Data Understanding \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & Describe the datasets, Data Understanding, Data Cleaning, Feature Engineering, Compile results \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Help hosts set fair prices}
+\begin{itemize}
+\item Most suggestions close to the market price (measured by Share Within 25 Percent): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Predict the two-night price}
+\begin{itemize}
+\item Model explains most price variation (measured by R2 Log Price): \emph{not evaluated}
+\item Small typical price error (measured by Median Absolute Percentage Error): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Implausible prices in the data}, impact Medium, likelihood Medium
+\begin{itemize}
+\item Few implausible prices (measured by Share of Plausible Prices): \textcolor{met}{met}
+\end{itemize}
+\item \textbf{Unequal errors across cities}, impact Medium, likelihood High
+\begin{itemize}
+\item Similar error in every city (measured by City Error Gap): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{airbnb\_prices\_european\_cities}
+Gyodi and Nawaro (2021): 51,707 Airbnb listings in ten European cities, weekday and weekend offers, 20 CSV files (one per city and day type), packed unchanged into one zip. Source:~\cite{data:airbnbEuropeFiles}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: airbnb\_prices\_european\_cities}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}airbnbEuropeFiles} \\
+URL & \url{https://zenodo.org/records/4446043} \\
+License & \url{https://creativecommons.org/licenses/by/4.0/} \\
+File & \texttt{airbnb\_\allowbreak{}prices\_\allowbreak{}european\_\allowbreak{}cities.\allowbreak{}zip} \\
+Size & 4048522 B \\
+SHA-256 & \texttt{ec2b74f0\allowbreak{}6750082d\allowbreak{}60ad8f24\allowbreak{}ebb12d6f\allowbreak{}9b728496\allowbreak{}9359c42c\allowbreak{}589995c7\allowbreak{}3680a87c} \\
+Note & Student B packed the 20 CSV files of the Zenodo record unchanged into one zip (one dataset box = one file in T4B); their MD5 sums match Zenodo (zenodo\_md5.txt). \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+1 of 1 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Each metric against its threshold}
+\small
+\begin{tabularx}{\linewidth}{@{}YrL{1.5cm}l@{}}
+\toprule
+\textbf{Metric} & \textbf{Measured} & \textbf{Threshold} & \textbf{Status} \\
+\midrule
+Share of Plausible Prices & 99.87\,\% & $\geq$ 98\,\% & \textcolor{met}{met} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:airbnbEuropeFiles} \emph{airbnb\_prices\_european\_cities}. Dataset. \url{https://zenodo.org/records/4446043} License: \url{https://creativecommons.org/licenses/by/4.0/}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student B & 15:14:32 & -- & airbnb\_\allowbreak{}prices\_\allowbreak{}european\_\allowbreak{}cities.zip $\rightarrow$ -- \\
+Data Understanding & Data Understanding & Student A, Student B & 15:14:34 & 1.053 & airbnb\_\allowbreak{}prices\_\allowbreak{}european\_\allowbreak{}cities.zip $\rightarrow$ raw\_\allowbreak{}listings \\
+Data Cleaning & Data Preparation & Student B & 15:14:37 & 0.4385 & raw\_\allowbreak{}listings $\rightarrow$ clean\_\allowbreak{}listings \\
+Feature Engineering & Data Preparation & Student B & 15:14:39 & 0.03463 & clean\_\allowbreak{}listings $\rightarrow$ feature\_\allowbreak{}table \\
+Compile results & Results & Student B & 15:14:41 & 0.000195 & raw\_\allowbreak{}listings, clean\_\allowbreak{}listings, feature\_\allowbreak{}table $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Understanding}] Loading: the 20 CSV files of the Zenodo record are read unchanged from one zip; the columns city and day\_type (weekdays/weekends) come from the file names, because the files themselves do not contain them. \newline Run reason (Student B): the code moved to its own repository BI\_2026\_A3\_051, so sections 1-3 are run again to record the new repository link and commit. Nothing else changed. \newline Run reason (Student A): the data understanding analysis 2a-2g was added to this cell, so sections 1-3 are run again from the top for the interim submission. Test runs use BEAM\_TRIPLESTORE=off; the final run sends its traces to the course triplestore. \newline 2a Attribute types: 21 attributes (19 in the files plus city and day\_type from the file names) for 51707 listings: 1 continuous target (realSum, EUR), 6 continuous location attributes (dist and metro\_dist in km, 4 location indices), 2 coordinates, 3 counts or ordinal ratings with few levels (person\_capacity 2-6, bedrooms, cleanliness\_rating), 1 rating on 0-100, 5 binary or boolean flags and 3 nominal attributes (room\_type, city, day\_type). Type, unit and meaning of each column are recorded as sc:variableMeasured on raw\_listings. The *\_norm indices reach exactly 100 in 10 of 10 cities, so they are rescaled per city and cannot compare locations across cities; the raw indices can. \newline 2b Target: realSum ranges from 35 to 18545 EUR, median 211, mean 280 EUR; skewness 21.4 (strongly right-skewed), skewness of ln(realSum) 0.71. 99 \% of the listings cost at most 1161 EUR. Weekend offers are only slightly more expensive (median 216 vs 207 EUR). \newline 2b Spearman correlation with realSum over all listings: room\_private -0.33, metro\_dist -0.13, multi -0.09, room\_shared -0.08, host\_is\_superhost -0.07, dist -0.06, cleanliness\_rating +0.01, guest\_satisfaction\_overall +0.01, biz +0.08, bedrooms +0.23, person\_capacity +0.30, rest\_index\_norm +0.31, rest\_index +0.33, attr\_index +0.38, attr\_index\_norm +0.49. Same correlation within each city (median of the 10 cities, range): dist -0.29 (-0.44 to -0.22), metro\_dist -0.15 (-0.35 to +0.10), attr\_index\_norm +0.39 (+0.28 to +0.52), rest\_index\_norm +0.34 (+0.24 to +0.52), person\_capacity +0.52 (+0.38 to +0.64), bedrooms +0.36 (+0.23 to +0.54), guest\_satisfaction\_overall +0.10 (+0.00 to +0.19). \newline 2b Strongly related attribute pairs (|Spearman| \textgreater{}= 0.7): attr\_index\textasciitilde{}rest\_index +0.94, attr\_index\textasciitilde{}attr\_index\_norm +0.76. Attraction and restaurant indices measure almost the same thing (central, touristic location); a raw index and its *\_norm version differ more, because the norm version is rescaled per city. \newline 2c Completeness: 0 missing values in 1085847 cells and 0 identical rows. The authors apparently published a pre-filtered table (e.g. every listing has ratings), so data cleansing was already applied before; which listings were left out is not documented in the files. \newline 2c Dependent rows: 38927 rows (75 \%) share city, coordinates, room type, capacity, bedrooms and superhost status with another row, i.e. the same flat appears once in the weekdays and once in the weekends file. Rows are therefore not independent; the split must keep such rows together. \newline 2c Plausibility: 46 listings lie above the global far-out fence of the log price (3174 EUR); the three most expensive are Athens Entire home/apt for 2 guests at 18545 EUR, Paris Entire home/apt for 2 guests at 16446 EUR, London Entire home/apt for 3 guests at 15500 EUR. Such prices for two nights are hardly realistic (input errors or placeholder prices?) and must be handled before training. Low ratings exist but are rare (378 listings below 60 of 100); 4485 listings have 0 bedrooms, which is plausible for studios. person\_capacity never is below 2, which fits prices collected for a stay of two guests. \newline 2c Uneven distributions: ratings sit at the top of their scale (88 \% have cleanliness 9 or 10, 77 \% satisfaction of at least 90), so they separate listings only weakly. Redundancy: room\_shared and room\_private repeat room\_type (0 disagreements); multi and biz never are both 1 (0 rows), so together they code three host sizes (1, 2-4, more than 4 listings). \newline 2d Figures (in figures/): fig\_du\_correlations.png (Spearman matrix), fig\_du\_cities.png (listings per city and median price per city and room type), fig\_du\_distance.png (price relative to the city median by distance band). Hypothesis H1 'listings close to the centre are more expensive' holds within every city (Spearman realSum\textasciitilde{}dist from -0.44 to -0.22; the median listing under 1 km costs 1.15 times, beyond 8 km 0.69 times the city median), although over all cities the correlation is only -0.06: the city price level hides it, so the model needs the city and location together. H2 'the city sets the price level' holds: the median entire home costs 133 EUR in Athens and 615 EUR in Amsterdam. H3 'guests pay for good ratings' is weak (within-city Spearman of satisfaction +0.10). \newline 2e Sensitive attributes: the data holds no personal attributes of hosts or guests (no names, gender, age, origin). Host attributes (superhost 26 \%, multi 29 \%, biz 35 \% of the listings) describe the host's business, not a protected group. The coordinates point to private homes and could identify a flat together with other sources; we use them only as model input and publish no listing-level maps. City stands for country and income level and is the attribute along which unequal treatment is most likely, so it is our protected attribute for the bias analysis (risk card 'Unequal errors across cities'). \newline 2e Underrepresented groups: shared rooms are 366 listings (0.7 \%), between 10 and 94 per city; cities range from 2080 (Amsterdam) to 9993 (London) listings, so a pooled error is dominated by the largest cities (London and Rome, 37 \% of all rows); listings with 5 or more bedrooms: 26. Consequence: report errors per city and per room type and their unweighted average (macro view) next to the pooled (micro) error; no over- or under-sampling of the training data, because the target is continuous and every city has thousands of rows. \newline 2f Risks and bias: (1) selection bias: the data shows listings offered for one specific two-night stay, so flats already booked for these dates are presumably missing, and listings without ratings seem to be excluded; (2) temporal bias: one snapshot, so season and events of the collection dates are built into the prices; (3) asking prices, not prices actually paid; (4) rating inflation: ratings cluster at the top of the scale; (5) London and Budapest use GBP and HUF: it is not documented whether Airbnb showed EUR or the prices were converted, and at which rate; (6) a model trained on current prices reproduces the market level, a host-support service that suggests these prices can push prices further up in tight housing markets. \newline 2f Questions for an expert (the data authors or Airbnb market analysts): On which dates and with which search settings were the listings collected? Does realSum include cleaning and service fees and taxes? Were London and Budapest prices converted to EUR, and at which rate? How are attr\_index and rest\_index computed and from which source? Which listings were left out (no reviews, no availability)? Are the coordinates shifted by Airbnb for privacy? Are prices above 5,000 EUR for two nights real offers or errors? \newline 2g Needed preparation: (1) model ln(realSum) instead of realSum (skewness); (2) a plausibility rule for extreme prices, per city because price levels differ strongly; (3) remove the redundant room\_shared and room\_private; check whether raw and *\_norm indices are both needed; (4) encode room\_type and city as dummies and booleans as 0/1; (5) derive a listing identifier so that the weekday and weekend rows of a flat stay on the same side of the train/validation/test split; (6) no imputation and no row de-duplication needed; (7) evaluate per city and per room type (2e).
+\item[{Data Cleaning}] Re-run after an internal review (runs df20df5c039b and ce3ec730d8f5 came before): attr\_index and rest\_index are kept now, because they are not identical to their *\_norm versions in every city; the notes on outliers were reworded. \newline Checked: 0 duplicate rows and 0 missing values, so no imputation or de-duplication is needed. \newline Outliers: a listing is implausible if its log price lies outside the Tukey far-out fences (Q1 - 3 IQR, Q3 + 3 IQR) of its own city. This removes 66 of 51707 listings (0.13 \%), all on the expensive side (791 to 18545 EUR for two nights). These are extreme values; whether they are input errors or special offers cannot be told from the data. Per city, because price levels differ strongly (median from 128 EUR in athens to 460 EUR in amsterdam): one global cut would remove normal flats in expensive cities and keep extreme listings in cheap ones. Log scale, because realSum is strongly right-skewed. \newline Metric Share of Plausible Prices = 99.87 \% of the source listings pass this rule (threshold 98 \%). It does not prove that the kept prices are correct; it guards against two failures: a source that is heavily contaminated, and a rule so strict that it throws away real listings. \newline Removed redundant columns: room\_shared and room\_private (one-to-one with room\_type). attr\_index and rest\_index are kept next to their *\_norm versions: the norm versions are rescaled within each city, but the per-city correlation is not 1 everywhere (e.g. rest\_index in Athens), so they are not the same information. \newline Considered, not applied: (1) the milder 1.5 IQR rule, it would remove 718 listings (1.4 \%), including ordinary cheap rooms; (2) a fixed global price cap, see above; (3) winsorising instead of removing, it keeps the extreme listings with an invented price; (4) removing listings with low ratings (minimum cleanliness 2, satisfaction 20), they are rare but real; (5) scaling or binning, left to modeling because tree models do not need it; (6) removing lat/lng, kept as possible fine-grained location signal.
+\item[{Feature Engineering}] Applied: log\_price = ln(realSum) as target (skewed price, percentage errors matter to hosts); is\_weekend from day\_type; one-hot dummies for city and room\_type. The text columns city and room\_type stay in the table only as group labels for the bias analysis, realSum stays for evaluation in EUR; models use the numeric columns. \newline Dependency between rows: 38862 rows belong to a listing that appears more than once (same city, coordinates, room type, capacity, bedrooms, superhost status), mostly once as weekday and once as weekend offer. Derived listing\_id (31582 listings) so that the train/validation/test split can be grouped by listing (4c); a plain random split would leak near-identical rows into the test data. \newline Re-run: the first run of this cell (run df20df5c039b) had no listing\_id. Looking at repeated rows showed that most flats appear twice (weekday and weekend file), so listing\_id was added and the cells were run again. \newline Derived attributes considered, not applied: price per person or per bedroom (contains the target, would leak); bedrooms per guest (low added value next to person\_capacity and bedrooms); distance to centre relative to the city's median distance (city dummies already absorb the level); interaction city x room\_type (left to the model, tree models find it themselves); host size class from multi/biz (the two dummies already encode it). \newline External data that could help (not integrated): number of reviews, listing photos and amenities from Inside Airbnb; hotel price index per city; event and holiday calendar for the weekend effect; OpenStreetMap points of interest instead of the given attraction/restaurant indices; city income and tourism statistics (Eurostat) to explain price levels between cities; the season of data collection.
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{raw\_\allowbreak{}listings} & Data Understanding & airbnb\_\allowbreak{}prices\_\allowbreak{}european\_\allowbreak{}cities.zip & \texttt{0674146e346a} & -- \\
+\texttt{clean\_\allowbreak{}listings} & Data Cleaning & raw\_\allowbreak{}listings & \texttt{faace7ebdced} & 51641 listings after the plausibility rule, 19 columns \\
+\texttt{feature\_\allowbreak{}table} & Feature Engineering & clean\_\allowbreak{}listings & \texttt{3db473e6ece4} & 51641 rows, 34 columns, target log\_price \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{raw\_listings}
+51,707 rows, 22 columns; generated by Data Understanding.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{Unnamed:\allowbreak{} 0} & Integer & 0 & 5379 & 0 & 5378 & 1621 & 1334 & 1217 \\
+\texttt{realSum} & Float & 0 & 10,497 & 34.78 & 18,545 & 279.9 & 211.3 & 327.9 \\
+\texttt{room\_\allowbreak{}type} & Text & 0 & 3 & -- & -- & -- & -- & -- \\
+\texttt{room\_\allowbreak{}shared} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{room\_\allowbreak{}private} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{person\_\allowbreak{}capacity} & Float & 0 & 5 & 2 & 6 & 3.162 & 3 & 1.299 \\
+\texttt{host\_\allowbreak{}is\_\allowbreak{}superhost} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{multi} & Integer & 0 & 2 & 0 & 1 & 0.2914 & 0 & 0.4544 \\
+\texttt{biz} & Integer & 0 & 2 & 0 & 1 & 0.3502 & 0 & 0.477 \\
+\texttt{cleanliness\_\allowbreak{}rating} & Float & 0 & 9 & 2 & 10 & 9.391 & 10 & 0.9549 \\
+\texttt{guest\_\allowbreak{}satisfaction\_\allowbreak{}overall} & Float & 0 & 53 & 20 & 100 & 92.63 & 95 & 8.946 \\
+\texttt{bedrooms} & Integer & 0 & 10 & 0 & 10 & 1.159 & 1 & 0.6274 \\
+\texttt{dist} & Float & 0 & 51,707 & 0.01504 & 25.28 & 3.191 & 2.614 & 2.394 \\
+\texttt{metro\_\allowbreak{}dist} & Float & 0 & 51,707 & 0.002301 & 14.27 & 0.6815 & 0.4133 & 0.858 \\
+\texttt{attr\_\allowbreak{}index} & Float & 0 & 51,707 & 15.15 & 4514 & 294.2 & 234.3 & 224.8 \\
+\texttt{attr\_\allowbreak{}index\_\allowbreak{}norm} & Float & 0 & 51,688 & 0.9263 & 100 & 13.42 & 11.47 & 9.808 \\
+\texttt{rest\_\allowbreak{}index} & Float & 0 & 51,707 & 19.58 & 6696 & 626.9 & 522.1 & 497.9 \\
+\texttt{rest\_\allowbreak{}index\_\allowbreak{}norm} & Float & 0 & 51,688 & 0.5928 & 100 & 22.79 & 17.54 & 17.8 \\
+\texttt{lng} & Float & 0 & 23,600 & -9.226 & 23.79 & 7.426 & 4.873 & 9.8 \\
+\texttt{lat} & Float & 0 & 21,484 & 37.95 & 52.64 & 45.67 & 47.51 & 5.249 \\
+\texttt{city} & Text & 0 & 10 & -- & -- & -- & -- & -- \\
+\texttt{day\_\allowbreak{}type} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{clean\_listings}
+51,641 rows, 19 columns; generated by Data Cleaning.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{realSum} & Float & 0 & 10,439 & 34.78 & 7224 & 273.7 & 211.1 & 223.4 \\
+\texttt{room\_\allowbreak{}type} & Text & 0 & 3 & -- & -- & -- & -- & -- \\
+\texttt{person\_\allowbreak{}capacity} & Float & 0 & 5 & 2 & 6 & 3.16 & 3 & 1.298 \\
+\texttt{host\_\allowbreak{}is\_\allowbreak{}superhost} & Boolean & 0 & 2 & -- & -- & -- & -- & -- \\
+\texttt{multi} & Integer & 0 & 2 & 0 & 1 & 0.2915 & 0 & 0.4545 \\
+\texttt{biz} & Integer & 0 & 2 & 0 & 1 & 0.3503 & 0 & 0.4771 \\
+\texttt{cleanliness\_\allowbreak{}rating} & Float & 0 & 9 & 2 & 10 & 9.391 & 10 & 0.9547 \\
+\texttt{guest\_\allowbreak{}satisfaction\_\allowbreak{}overall} & Float & 0 & 53 & 20 & 100 & 92.63 & 95 & 8.945 \\
+\texttt{bedrooms} & Integer & 0 & 9 & 0 & 10 & 1.158 & 1 & 0.6257 \\
+\texttt{dist} & Float & 0 & 51,641 & 0.01504 & 25.28 & 3.192 & 2.613 & 2.394 \\
+\texttt{metro\_\allowbreak{}dist} & Float & 0 & 51,641 & 0.002301 & 14.27 & 0.6817 & 0.4132 & 0.8585 \\
+\texttt{attr\_\allowbreak{}index} & Float & 0 & 51,641 & 15.15 & 4514 & 294.2 & 234.3 & 224.8 \\
+\texttt{attr\_\allowbreak{}index\_\allowbreak{}norm} & Float & 0 & 51,622 & 0.9263 & 100 & 13.42 & 11.47 & 9.801 \\
+\texttt{rest\_\allowbreak{}index} & Float & 0 & 51,641 & 19.58 & 6696 & 626.9 & 522.1 & 498 \\
+\texttt{rest\_\allowbreak{}index\_\allowbreak{}norm} & Float & 0 & 51,622 & 0.5928 & 100 & 22.78 & 17.54 & 17.8 \\
+\texttt{lng} & Float & 0 & 23,575 & -9.226 & 23.79 & 7.423 & 4.873 & 9.801 \\
+\texttt{lat} & Float & 0 & 21,462 & 37.95 & 52.64 & 45.67 & 47.51 & 5.25 \\
+\texttt{city} & Text & 0 & 10 & -- & -- & -- & -- & -- \\
+\texttt{day\_\allowbreak{}type} & Text & 0 & 2 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{feature\_table}
+51,641 rows, 34 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{realSum} & Float & 0 & 10,439 & 34.78 & 7224 & 273.7 & 211.1 & 223.4 \\
+\texttt{room\_\allowbreak{}type} & Text & 0 & 3 & -- & -- & -- & -- & -- \\
+\texttt{person\_\allowbreak{}capacity} & Float & 0 & 5 & 2 & 6 & 3.16 & 3 & 1.298 \\
+\texttt{host\_\allowbreak{}is\_\allowbreak{}superhost} & Integer & 0 & 2 & 0 & 1 & 0.2561 & 0 & 0.4365 \\
+\texttt{multi} & Integer & 0 & 2 & 0 & 1 & 0.2915 & 0 & 0.4545 \\
+\texttt{biz} & Integer & 0 & 2 & 0 & 1 & 0.3503 & 0 & 0.4771 \\
+\texttt{cleanliness\_\allowbreak{}rating} & Float & 0 & 9 & 2 & 10 & 9.391 & 10 & 0.9547 \\
+\texttt{guest\_\allowbreak{}satisfaction\_\allowbreak{}overall} & Float & 0 & 53 & 20 & 100 & 92.63 & 95 & 8.945 \\
+\texttt{bedrooms} & Integer & 0 & 9 & 0 & 10 & 1.158 & 1 & 0.6257 \\
+\texttt{dist} & Float & 0 & 51,641 & 0.01504 & 25.28 & 3.192 & 2.613 & 2.394 \\
+\texttt{metro\_\allowbreak{}dist} & Float & 0 & 51,641 & 0.002301 & 14.27 & 0.6817 & 0.4132 & 0.8585 \\
+\texttt{attr\_\allowbreak{}index} & Float & 0 & 51,641 & 15.15 & 4514 & 294.2 & 234.3 & 224.8 \\
+\texttt{attr\_\allowbreak{}index\_\allowbreak{}norm} & Float & 0 & 51,622 & 0.9263 & 100 & 13.42 & 11.47 & 9.801 \\
+\texttt{rest\_\allowbreak{}index} & Float & 0 & 51,641 & 19.58 & 6696 & 626.9 & 522.1 & 498 \\
+\texttt{rest\_\allowbreak{}index\_\allowbreak{}norm} & Float & 0 & 51,622 & 0.5928 & 100 & 22.78 & 17.54 & 17.8 \\
+\texttt{lng} & Float & 0 & 23,575 & -9.226 & 23.79 & 7.423 & 4.873 & 9.801 \\
+\texttt{lat} & Float & 0 & 21,462 & 37.95 & 52.64 & 45.67 & 47.51 & 5.25 \\
+\texttt{city} & Text & 0 & 10 & -- & -- & -- & -- & -- \\
+\texttt{log\_\allowbreak{}price} & Float & 0 & 10,439 & 3.549 & 8.885 & 5.416 & 5.352 & 0.5881 \\
+\texttt{is\_\allowbreak{}weekend} & Integer & 0 & 2 & 0 & 1 & 0.5068 & 1 & 0.5 \\
+\texttt{city\_\allowbreak{}amsterdam} & Integer & 0 & 2 & 0 & 1 & 0.04024 & 0 & 0.1965 \\
+\texttt{city\_\allowbreak{}athens} & Integer & 0 & 2 & 0 & 1 & 0.1022 & 0 & 0.3029 \\
+\texttt{city\_\allowbreak{}barcelona} & Integer & 0 & 2 & 0 & 1 & 0.0547 & 0 & 0.2274 \\
+\texttt{city\_\allowbreak{}berlin} & Integer & 0 & 2 & 0 & 1 & 0.04799 & 0 & 0.2137 \\
+\texttt{city\_\allowbreak{}budapest} & Integer & 0 & 2 & 0 & 1 & 0.07761 & 0 & 0.2676 \\
+\texttt{city\_\allowbreak{}lisbon} & Integer & 0 & 2 & 0 & 1 & 0.1116 & 0 & 0.3148 \\
+\texttt{city\_\allowbreak{}london} & Integer & 0 & 2 & 0 & 1 & 0.1933 & 0 & 0.3949 \\
+\texttt{city\_\allowbreak{}paris} & Integer & 0 & 2 & 0 & 1 & 0.1294 & 0 & 0.3356 \\
+\texttt{city\_\allowbreak{}rome} & Integer & 0 & 2 & 0 & 1 & 0.1746 & 0 & 0.3796 \\
+\texttt{city\_\allowbreak{}vienna} & Integer & 0 & 2 & 0 & 1 & 0.06843 & 0 & 0.2525 \\
+\texttt{room\_\allowbreak{}entire\_\allowbreak{}home\_\allowbreak{}apt} & Integer & 0 & 2 & 0 & 1 & 0.6311 & 1 & 0.4825 \\
+\texttt{room\_\allowbreak{}private\_\allowbreak{}room} & Integer & 0 & 2 & 0 & 1 & 0.3618 & 0 & 0.4805 \\
+\texttt{room\_\allowbreak{}shared\_\allowbreak{}room} & Integer & 0 & 2 & 0 & 1 & 0.007087 & 0 & 0.08389 \\
+\texttt{listing\_\allowbreak{}id} & Integer & 0 & 31,582 & 0 & 31,581 & 15,732 & 15,708 & 9021 \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.12.15 on macOS-27.2.1-arm64-arm-64bit, with these imported packages:
+\begin{multicols}{3}\footnotesize
+appnope \hfill 1.0.0\\
+comm \hfill 0.2.3\\
+cycler \hfill 0.12.1\\
+debugpy \hfill 1.8.22\\
+fonttools \hfill 4.69.1\\
+ipykernel \hfill 7.4.0\\
+ipython \hfill 9.19.1\\
+isodate \hfill 0.7.2\\
+jupyter\_client \hfill 8.10.0\\
+jupyter\_core \hfill 5.9.1\\
+kiwisolver \hfill 1.5.1\\
+matplotlib \hfill 3.11.2\\
+matplotlib-inline \hfill 0.2.2\\
+numpy \hfill 2.5.5\\
+packaging \hfill 26.4\\
+pandas \hfill 2.3.3\\
+pillow \hfill 13.0.0\\
+platformdirs \hfill 4.14.9\\
+psutil \hfill 7.2.2\\
+Pygments \hfill 2.21.0\\
+pyparsing \hfill 3.3.3\\
+python-dateutil \hfill 4.0.0\\
+pytz \hfill 2026.6\\
+pyzmq \hfill 27.3.0\\
+rdflib \hfill 6.2.0\\
+setuptools \hfill 65.4.0\\
+SPARQLWrapper \hfill 2.0.0\\
+starvers \hfill 0.8.5\\
+tornado \hfill 6.6.2\\
+traitlets \hfill 5.16.1\\
+typing\_extensions \hfill 4.16.0\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}9faf3a693b2c}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataUnderstanding.\allowbreak{}trace.\allowbreak{}ttl} & 56,420 \\
+\texttt{02\_\allowbreak{}dataCleaning.\allowbreak{}trace.\allowbreak{}ttl} & 43,498 \\
+\texttt{03\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 83,633 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 1804 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 1551 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 191,193 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}

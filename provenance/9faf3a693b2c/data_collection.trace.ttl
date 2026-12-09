@@ -1,0 +1,33 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr051/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_9faf3a693b2c_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-09T15:14:32+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-09T15:14:32+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_b, res:exec_9faf3a693b2c_environment ;
+    prov:used res:exec_9faf3a693b2c_airbnbEuropeFiles_file .
+
+res:exec_9faf3a693b2c_airbnbEuropeFiles_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "airbnb_prices_european_cities.zip" ;
+    sc:contentSize "4048522 B" ;
+    sc:sha256 "ec2b74f06750082d60ad8f24ebb12d6f9b7284969359c42c589995c73680a87c" ;
+    sc:encodingFormat "application/zip" ;
+    rdfs:comment "Student B packed the 20 CSV files of the Zenodo record unchanged into one zip (one dataset box = one file in T4B); their MD5 sums match Zenodo (zenodo_md5.txt)."@en .
+
+res:airbnbEuropeFiles
+    sc:distribution res:exec_9faf3a693b2c_airbnbEuropeFiles_file .
+

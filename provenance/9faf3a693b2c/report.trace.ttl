@@ -1,0 +1,43 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr051/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_9faf3a693b2c_report
+    a prov:Activity ;
+    rdfs:label "Write the project report"@en ;
+    prov:startedAtTime "2026-12-09T15:14:42+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-09T15:14:45+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.114576"^^xsd:decimal ;
+    prov:wasAssociatedWith res:exec_9faf3a693b2c_environment ;
+    prov:used res:bundle_9faf3a693b2c .
+
+res:exec_9faf3a693b2c_report_tex
+    a prov:Entity, sc:DigitalDocument ;
+    sc:name "report.tex" ;
+    sc:encodingFormat "application/x-tex" ;
+    sc:contentSize "30770 B" ;
+    sc:sha256 "fdaf2ee2510a1f5c7d686558e8c754cbdc9860fb882abca2a87cbd6f8e4709e3" ;
+    prov:wasGeneratedBy res:exec_9faf3a693b2c_report ;
+    prov:generatedAtTime "2026-12-09T15:14:45+01:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom res:bundle_9faf3a693b2c .
+
+res:exec_9faf3a693b2c_report_pdf
+    a prov:Entity, sc:DigitalDocument ;
+    sc:name "report.pdf" ;
+    sc:encodingFormat "application/pdf" ;
+    sc:contentSize "386239 B" ;
+    sc:sha256 "0c2562fd9f8c2391ccbf4430c36990ed3ba2557db6726f507473a719298733e1" ;
+    prov:wasGeneratedBy res:exec_9faf3a693b2c_report ;
+    prov:generatedAtTime "2026-12-09T15:14:45+01:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom res:exec_9faf3a693b2c_report_tex .
+
