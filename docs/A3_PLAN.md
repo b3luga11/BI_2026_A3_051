@@ -7,7 +7,7 @@ Aufgabe: Regression von `realSum` (Preis für 2 Personen, 2 Nächte, EUR) bzw. `
 | Frist | Was | Datum |
 |---|---|---|
 | **Zwischenabgabe** | Abschnitte 1–3 | **Fr 11.12.2026 23:55** (TUWEL zeigt 23:59, wir nehmen 23:55) |
-| **Unser Freeze Zwischenabgabe** | ZIP fertig, blinder Prüfer gelaufen | **Do 10.12. 20:00** |
+| **Unser Freeze Zwischenabgabe** | ZIP fertig und gegengelesen | **Do 10.12. 20:00** |
 | **Endabgabe** | Report komplett + alles | **Mo 11.01.2027 23:55** |
 | Unser Freeze Endabgabe | | So 10.01.2027 |
 
@@ -21,7 +21,7 @@ Spätabgabe: +1 Woche mit −20 %.
 | 2 | **Abschnitt 1 Business Understanding:** Karten in der Zeichnung prüfen/anpassen (Entwurf von B), Texte 1a–f für den Report | **A** | ZA | 2 h | ✅ Karten unverändert übernommen; Report-Text + Tabelle 1 |
 | 3 | **Abschnitt 2 Data Understanding:** Zelle `01_dataUnderstanding` unter dem Loader, 2a–2g als `s.note()`, Plots, Report-Text | **A** | ZA | 4 h | ✅ 14 Notizen + Run-Grund, `sc:variableMeasured` je Spalte, Abb. `fig_du_*.png`, Tabelle 2 |
 | 4 | **Abschnitt 3 Data Preparation:** `02_dataCleaning`, `03_featureEngineering` mit allen Notizen 3a–3d, Abbildung, Report-Text | **B** | ZA | 4 h | ✅ |
-| 5 | Report-Gerüst (ACM, LaTeX), ZIP-Skript, blinder Prüfer | B | ZA | 2 h | ✅ |
+| 5 | Report-Gerüst (ACM, LaTeX), ZIP-Skript, Gegenlesen | B | ZA | 2 h | ✅ |
 | 6 | **Erst nach #3:** finaler Lauf für die Zwischenabgabe (**nicht Run All:** von oben bis inkl. `03_featureEngineering`, dann die Zelle „Compile results“; 04–08 brauchen das Modell, 06 würde sonst abbrechen und als Fehllauf in `provenance/` landen) (Abschnitt 3 baut auf 2 auf), ohne `BEAM_TRIPLESTORE=off`, Commit vorher pushen, damit `beam:gitCommit` den A3-Stand trägt; (mit Senden an den Triplestore), ZIP bauen, Upload | **A** | ZA | 0,5 h | 🟡 Lauf `56ce3e5b3801` gesendet, ZIP gebaut; Push + Upload offen |
 | 7 | **Abschnitt 4 Modeling:** `04_dataSplitting` (4c), `05_modelTraining` (4a, b, d–g), Tuning-Plot | **A** | EA | 6 h | ⏳ |
 | 8 | **Abschnitt 5 Evaluation:** `06_modelEvaluation`, `07_biasAnalysis`, Messwerte im Results-Cell (Code steht, läuft sobald das Modell da ist), Literatur 5b(i), Report-Text | **B** | EA | 4 h | 🟡 Code fertig, Text nach Modell |
@@ -85,7 +85,7 @@ Zwischenabgabe erfüllt die Checkliste der Folien (S. 41) bis auf Punkt 10; offe
 |---|---|---|
 | `df20df5c039b` | B | erster Lauf Abschnitt 3, noch ohne `listing_id` |
 | `ce3ec730d8f5` | B | Abschnitt 3 mit `listing_id`, Repo-PID und Lizenz per `s.add` |
-| `ebe508af5b1d` | B | Abschnitt 3 nach dem blinden Prüfer (attr/rest_index bleiben, Notizen präziser, associatedWith in Initial data collection), Commit 977b21f |
+| `ebe508af5b1d` | B | Abschnitt 3 nach dem Gegenlesen (attr/rest_index bleiben, Notizen präziser, associatedWith in Initial data collection), Commit 977b21f |
 | `4d9e6b1983cf` | A | Testlauf Abschnitte 1–3 mit Data Understanding 2a–2g, `BEAM_TRIPLESTORE=off`, Commit cbe281e (A-Code noch nicht committet) |
 | `56ce3e5b3801` | A | **finaler Lauf Zwischenabgabe**, an den Kurs-Triplestore gesendet (2953 Tripel), Commit 1dbb00f; Python 3.12.15 in `.venv` (Windows) |
 
