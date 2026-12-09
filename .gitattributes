@@ -1,0 +1,8 @@
+* text=auto
+*.txt text eol=lf
+# Preserve notebook JSON, Python helpers and supplied data bytes across OSes.
+*.csv -text
+*.ipynb -text
+*.py -text
+*.pdf binary
+*.zip binary

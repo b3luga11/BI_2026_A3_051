@@ -49,7 +49,7 @@ Punkte je Abschnitt stehen nicht in der Angabe ❓ (bekannt: A3 = 50 P gesamt, I
 | 0 | Person A/B im Notebook als Wurzel der Provenance, beide als Stakeholder im T4B-Download-Formular | Formular: Student A 12217908, B 12318979; im Notebook `res:student_a`/`res:student_b`. ❓ Angabe nennt `res:<given>_<family>`, Manual/Tool vom 06.12. erzwingen `res:student_a/b` (andere IRIs werden verworfen) → wir folgen dem Tool | B | ✅ |
 | 0 | Jede Zelle: `s.associatedWith(...)` wer es gemacht hat | in allen B-Zellen inkl. Initial data collection; A trägt in seinen Zellen `res:student_a` ein | A+B | 🟡 |
 | 0 | Neuläufe mit `s.note()` begründen (warum wurde neu gerechnet) · Alle Läufe dokumentiert, auch fehlgeschlagene; nichts aus `provenance/` löschen; Begründungen per `s.note()` | Ordner `provenance/<run id>/` wird mitcommittet | A+B | 🟡 |
-| 0 | Notebook in Git-Repo mit Lizenz + PID, per `s.add()` in der Provenance | `LICENSE.md` (Code MIT, Text/Abb. CC BY 4.0); Repo-URL + Lizenz per `s.add` im Loader. ❓ Repo ist privat und heißt noch DWH1 → Vorschlag: vor der Endabgabe umbenennen (`BI_2026_051`) und öffentlich schalten oder Zenodo-DOI | A (Owner) | 🟡 |
+| 0 | Notebook in Git-Repo mit Lizenz + PID, per `s.add()` in der Provenance | `LICENSE.md` (Code MIT, Text/Abb. CC BY 4.0); Repo-URL + Lizenz per `s.add` im Loader. Seit 09.12. eigenes Repo nur für A3: `b3luga11/BI_2026_A3_051` (privat, wird öffentlich, sobald fertig; A3-Historie übernommen, Commit-Hashes neu). Das alte Repo `BI_2026_DWH1_051` bleibt privat als Archiv; die Zwischenabgabe-Läufe verweisen noch darauf (Commit 1dbb00f) | A (Owner) | 🟡 |
 | 1a–e | Datenquelle + Szenario, Business Objectives, Business Success Criteria, DM Goals, DM Success Criteria | T4B-Karten (Entwurf B) → Business-Understanding-Zelle; Text im Report | **A** | ✅ |
 | 1f | AI-Risiken + Kriterien, wie man sie vermeidet | Risk-Karten „Unequal errors across cities“, „Implausible prices“ mit Success Criteria + Metrik; weitere Risiken (Preisspirale, Automation Bias, veraltete Daten, Privatsphäre) nur im Report | **A** | ✅ |
 | 2a–d | Attributtypen/Einheiten/Semantik, Statistik + Korrelationen, Datenqualität, Visualisierung | Data Profile automatisch (8 Statistiken angehakt) + `s.note()` in `01_dataUnderstanding`, `sc:variableMeasured` je Spalte, 3 Abbildungen | **A** | ✅ |
@@ -76,7 +76,7 @@ Zwischenabgabe erfüllt die Checkliste der Folien (S. 41) bis auf Punkt 10; offe
 
 1. **Alle 5 Metriken mit Messwert** (Folien-Checkliste Punkt 10): `metric_values` in der Compile-results-Zelle hat erst `shareOfPlausiblePrices` (99,87 %); `R2 Log Price`, `MdAPE`, `Share Within 25 Percent`, `City Error Gap` kommen aus `06_modelEvaluation`/`07_biasAnalysis`. → B (5d)
 2. **Abstract + Conclusion in der Project-report-Zelle** (`REPORT["abstract"]`, `REPORT["conclusion"]`, laut Folien von uns zu schreiben; derzeit leer, das generierte `report.pdf` hat keins). → A+B im finalen Lauf
-3. **Repo öffentlich oder Zenodo-DOI** und `sc:codeRepository` im Loader anpassen (siehe Zeile 0 oben, TODO im Code). → A
+3. **`sc:codeRepository` im Loader auf `https://github.com/b3luga11/BI_2026_A3_051` (oder Zenodo-DOI) umstellen**, vor dem finalen Lauf; Repo öffentlich schalten, wenn fertig (siehe Zeile 0 oben, TODO im Code). → A
 4. Optional, nicht nötig: System-Karte in der Zeichnung (ohne sie gilt der Seitenname „Airbnb Price Prediction“), eigener Text in der Business-Understanding-Zelle (steht im Report Abschnitt 1).
 
 ## Provenance-Läufe bisher
@@ -94,7 +94,7 @@ Die ersten vier lokal mit `BEAM_TRIPLESTORE=off`, also nicht im Kurs-Triplestore
 ## Laufen lassen
 
 ```bash
-cd A3_DM1_051
+cd BI_2026_A3_051
 python -m venv .venv && .venv/bin/pip install -r requirements.txt     # einmalig (Windows: .venv\Scripts\pip)
 jupyter lab airbnb_price_prediction.ipynb                             # Zwischenabgabe: bis 03_featureEngineering + Compile results; Endabgabe: Run All
 ```

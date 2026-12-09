@@ -1,0 +1,20 @@
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+._*
+
+# Submission archive (built by build_zip.py, uploaded to TUWEL, not versioned)
+/BI2026_gr051_*.zip
+
+# LaTeX build leftovers
+*.aux
+*.log
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+report.trace.ttl.bak
