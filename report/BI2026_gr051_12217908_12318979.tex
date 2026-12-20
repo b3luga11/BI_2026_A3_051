@@ -52,7 +52,7 @@ Scenario: a host-support service, run for example by a property manager or by th
 Two risks are cards with a measurable criterion (Table~\ref{tab:bu}).
 \emph{Unequal errors across cities}: the median price of an entire home is 4.6 times higher in Amsterdam than in Athens (Figure~\ref{fig:cities}); a model tuned on the pooled error could serve hosts in some cities much worse. Criterion: the MdAPE of the worst and the best city differ by at most 10 percentage points. City is therefore our protected attribute (Section~\ref{sec:du}, 2e).
 \emph{Implausible prices in the data}: a few listings ask several thousand euros for two nights; learning from them distorts the model. Criterion: at least 98\,\% of the source listings pass the plausibility rule of Section~\ref{sec:prep}.
-Further risks that we follow up without a card: \emph{price spiral}, a model trained on asking prices reproduces the market level, and suggestions could push prices up further in tight housing markets; \emph{automation bias}, hosts may accept a suggestion without checking it, so the service should show a range and the main reasons; \emph{outdated data}, the data is one snapshot, so prices drift and the model needs monitoring (Section~6 of the final report); \emph{privacy}, coordinates point to private homes, so we publish no maps at listing level.
+Further risks that we follow up without a card: \emph{price spiral}, a model trained on asking prices reproduces the market level, and suggestions could push prices up further in tight housing markets; \emph{automation bias}, hosts may accept a suggestion without checking it, so the service should show a range and the main reasons; \emph{outdated data}, the data is one snapshot, so prices drift and the model needs monitoring (\ifinterim Section~6 of the final report\else Section~\ref{sec:deploy}\fi); \emph{privacy}, coordinates point to private homes, so we publish no maps at listing level.
 
 \begin{table}[t]
 \caption{Objectives, risks, success criteria and evaluation metrics from the T4B drawing (1b--1f). All metrics are measured on the test data, except the share of plausible prices (Data Cleaning).}\label{tab:bu}
@@ -247,7 +247,7 @@ Share of plausible prices & $\geq$ 98\,\% & 99.87\,\% \\
 
 \paragraph{Protected attribute and bias (5e).}
 The data holds no personal attribute of hosts or guests, so we use \texttt{city} as protected subgroup: it stands for country and income level, and hosts in a city with worse suggestions would be treated unequally. The error should be equal in every city for three reasons. It is measured in percent, so a higher price level alone is no reason for a higher error; all cities come from the same source with the same attributes; and the service makes the same promise to every host. A gap would therefore come from the data or the model, for example from a city with few training listings.
-Table~\ref{tab:bias} and Figure~\ref{fig:bias} show the result: the MdAPE is lowest in \res{best} and highest in \res{worst}, a gap of \res{gap} percentage points against a limit of 10. The room types are a second check; shared rooms are rare, so their value is uncertain.
+Table~\ref{tab:bias} and Figure~\ref{fig:bias} show the result: the MdAPE is lowest in \res{best} and highest in \res{worst}, a gap of \res{gap} percentage points against a limit of 10. Over all test rows the MdAPE is \res{mdape}\,\% (micro), the unweighted mean of the ten cities is \res{macro}\,\% (macro, announced in Section~\ref{sec:du}, 2e); if both are close, the large cities do not hide problems in the small ones. The room types are a second check; shared rooms are rare, so their value is uncertain.
 \todoB{After the final run: verdict on the bias, and whether one city gets systematically too high or too low suggestions.}
 
 \begin{table}[t]
@@ -271,7 +271,42 @@ Subgroup & Rows & MdAPE & Median signed & Within \\
 \end{figure}
 
 \section{Deployment (Responsible: A+B)}\label{sec:deploy}
-\todoA{Final submission.}
+\paragraph{Business objectives and recommendation (6a).}
+\todoA{After the final run: are the business objectives met, recommendation for deployment, next analyses.}
+
+\paragraph{Ethical aspects and risks (6b).}
+A bad suggestion costs hosts income or bookings; suggestions that are too high also affect guests and, in tight housing markets, residents, because short-term rental becomes more attractive. We follow up the risks from Section~\ref{sec:bu} (1f) and Section~\ref{sec:du} (2e, 2f).
+\emph{Unequal errors across cities:} the measured gap is \res{gap} percentage points (limit 10, Table~\ref{tab:criteria}). In operation it is checked every month, and a city that stays above the limit for two months gets no suggestions until the cause is found.
+\emph{Implausible prices:} the rule of Section~\ref{sec:prep} runs on every new data delivery before any training.
+\emph{Price spiral and automation bias:} the service suggests a range, never sets a price, and shows the main reasons for it.
+\emph{Asking prices:} the data contains prices asked, not prices paid, and the service has to say so.
+\emph{Privacy:} coordinates point to private homes; they are used for the suggestion and not stored afterwards.
+
+\paragraph{Monitoring and triggers (6c).}
+The true price is only known once a listing is booked, so the checks run monthly on booked listings. Table~\ref{tab:monitoring} lists what is watched and what happens. The first four limits are the success criteria from Table~\ref{tab:bu}; the others are starting values that we chose and that should be tuned in operation. One trigger is active from day one: the data was published in 2021, so it must be collected again before any real deployment.
+
+\begin{table}[t]
+\caption{Monitoring during deployment (6c): what is watched, when someone has to act, and how.}\label{tab:monitoring}
+\footnotesize
+\begin{tabular}{@{}L{0.31\columnwidth}L{0.26\columnwidth}L{0.33\columnwidth}@{}}
+\toprule
+Watched value & Trigger & Action \\
+\midrule
+Share within $\pm$25\,\% & below 60\,\% & show city~$\times$~room median, retrain \\
+MdAPE & above 25\,\% & show city~$\times$~room median, retrain \\
+City error gap & above 10\,pp, two months in a row & pause the worst city, find the cause \\
+Plausible prices in new data & below 98\,\% & reject the delivery \\
+\midrule
+Input values & new city or outside the training range & give no suggestion \\
+Suggestion against booked price & typically more than 5\,\% too high in a city & check for a price spiral \\
+Suggestions accepted unchanged & more than 90\,\% & show the range more clearly \\
+Age of the training data & older than 12 months & collect new data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility (6d).}
+\todoA{What is documented well, what is a risk.}
 
 \section{Summary (Responsible: A+B)}\label{sec:summary}
 \todoA{Final submission.}
