@@ -1,4 +1,4 @@
-\documentclass[sigconf,nonacm]{acmart}
+\documentclass[sigconf,nonacm,balance=false]{acmart}
 \settopmatter{printacmref=false}
 \usepackage{booktabs}
 \usepackage{array}
@@ -6,6 +6,12 @@
 \graphicspath{{../figures/}}
 \newcommand{\todoA}[1]{\textcolor{red}{[A: #1]}}
 \newcommand{\todoB}[1]{\textcolor{blue}{[B: #1]}}
+% Numbers of Section 5: the notebook writes report/results.tex (cell 07_biasAnalysis); a missing number shows as [key].
+\InputIfFileExists{results.tex}{}{}
+\newcommand{\res}[1]{\ifcsname res#1\endcsname\csname res#1\endcsname\else\textcolor{blue}{[#1]}\fi}
+\makeatletter
+\newcommand{\resrows}[1]{\ifcsname res#1\endcsname\expandafter\expandafter\expandafter\@firstofone\csname res#1\endcsname\else\textcolor{blue}{[#1]}\\\fi}
+\makeatother
 % Interim submission (11.12.2026): only Sections 1--3. For the final report switch to \interimfalse.
 \newif\ifinterim \interimtrue
 
@@ -171,7 +177,7 @@ Figure~\ref{fig:cleaning} shows that the price level differs by a factor of abou
 The milder 1.5\,IQR rule would remove 718 listings (1.4\,\%), including normal cheap private rooms. Winsorising would keep the extreme listings with an invented price. Listings with very low ratings (cleanliness 2, satisfaction 20) are rare but real and stay. Scaling and binning are left to modeling, because tree-based models do not need them; coordinates stay as a fine-grained location signal.
 
 \paragraph{Derived attributes (3c).}
-Applied: \texttt{log\_price}, \texttt{is\_weekend} and \texttt{listing\_id}; the cells were run again after \texttt{listing\_id} was added. All six runs stay in \texttt{provenance/}: \texttt{df20df5c039b} (without \texttt{listing\_id}), \texttt{ce3ec730d8f5} (with it), \texttt{ebe508af5b1d} (after an internal review), \texttt{4d9e6b1983cf} (test run with Sections~1--2), \texttt{56ce3e5b3801} (first interim run sent to the course triplestore) and \texttt{9faf3a693b2c} (final interim run, after the code moved to its own repository). The last one matters most: without it, a random split puts the weekday row of a flat into the training data and its almost identical weekend row into the test data, which overstates performance. Not applied: price per guest or per bedroom (contain the target), bedrooms per guest (little beyond capacity and bedrooms), distance relative to the city median (absorbed by the city dummies), explicit city~$\times$~room interactions (left to the model).
+Applied: \texttt{log\_price}, \texttt{is\_weekend} and \texttt{listing\_id}; the cells were run again after \texttt{listing\_id} was added. All six runs stay in \texttt{provenance/}: \texttt{df20df5c039b} (without \texttt{listing\_id}), \texttt{ce3ec730d8f5} (with it), \texttt{ebe508af5b1d} (after an internal review), \texttt{4d9e6b1983cf} (test run with Sections~1--2), \texttt{56ce3e5b3801} (first interim run sent to the course triplestore) and \texttt{9faf3a693b2c} (final interim run, after the code moved to its own repository). Of the three attributes, \texttt{listing\_id} matters most: without it, a random split puts the weekday row of a flat into the training data and its almost identical weekend row into the test data, which overstates performance. Not applied: price per guest or per bedroom (contain the target), bedrooms per guest (little beyond capacity and bedrooms), distance relative to the city median (absorbed by the city dummies), explicit city~$\times$~room interactions (left to the model).
 
 \paragraph{External data (3d).}
 Review counts, photos and amenities from Inside Airbnb; a hotel price index and an event calendar per city (weekend effect); OpenStreetMap points of interest instead of the given indices; Eurostat income and tourism figures to explain the level differences between cities; the season in which the data was scraped.
@@ -181,7 +187,88 @@ Review counts, photos and amenities from Inside Airbnb; a hotel price index and 
 \todoA{Final submission: 4a--g.}
 
 \section{Evaluation (Responsible: B)}\label{sec:eval}
-\todoB{Final submission: test results vs.\ median and city~$\times$~room baselines, state of the art~\cite{gyodi2021determinants,pittala2024unveiling,gangarapu2023predicting}, error by price band, success criteria, bias by city (protected attribute).}
+The cells \emph{Model Evaluation} and \emph{Bias Analysis} compute everything in this section; the numbers below are written by the notebook.
+
+\paragraph{Performance on the test data (5a).}
+The final model was applied once to the \res{ntest} test rows; \res{shared} listings of the test data also occur in the training or validation data. It reaches $R^2=\res{rlog}$ on the log price, a median absolute percentage error (MdAPE) of \res{mdape}\,\%, and \res{within}\,\% of its suggestions lie within $\pm$25\,\% of the real price. We use the median of the percentage error because hosts think in percent and because a few expensive listings would dominate a mean.
+
+\paragraph{Baselines and state of the art (5b).}
+\emph{Trivial baseline:} always the median training price, the regression counterpart of a trivial acceptor; its $R^2$ is about 0 by construction. \emph{Rule of thumb:} the median training price of the same city and room type, which a host could look up without any model. The model is only useful if it clearly beats the second one.
+\emph{State of the art:} the authors of the data explain log prices with OLS and spatial econometric models~\cite{gyodi2021determinants}; their study is explanatory, and we found no prediction error on unseen data in it. Prediction results on the same data exist only as grey literature. Pittala et al.~\cite{pittala2024unveiling} report a random forest with test $R^2=0.759$ and RMSE 140.7\,EUR (linear regression: $R^2=0.337$). Gangarapu and Mernedi~\cite{gangarapu2023predicting} report a random forest with $R^2=0.70$, RMSE 154.9\,EUR and MAE 63.1\,EUR.
+
+\begin{table}[t]
+\caption{Final model, baselines and published results on the test data (5a--5c). The published models use other splits and other data cleaning, so they are a rough reference, not a ranking.}\label{tab:eval}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & $R^2$ log & $R^2$ EUR & RMSE & MAE & MdAPE & $\pm$25\,\% \\
+ & & & (EUR) & (EUR) & (\%) & (\%) \\
+\midrule
+\resrows{models}
+\midrule
+Random forest~\cite{pittala2024unveiling} & -- & 0.76 & 141 & -- & -- & -- \\
+Random forest~\cite{gangarapu2023predicting} & -- & 0.70 & 155 & 63 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Comparison (5c).}
+Table~\ref{tab:eval} compares the model with both baselines and the literature. Only the columns in EUR can be compared with the published results, with three caveats: the published studies describe no grouping of the weekday and weekend rows of a listing, so near-duplicates may sit on both sides of their split, which favours them; our test data contains no listings above the outlier fence (Section~\ref{sec:prep}), which lowers our RMSE; and $\exp$ of a predicted log price estimates the median, not the mean, which raises our RMSE slightly.
+\todoB{After the final run: one sentence on how clearly the model beats the rule of thumb, one on the distance to the published results.}
+
+Figure~\ref{fig:evaluation} shows where the errors are. Left, every point is a test listing; points on the line are predicted exactly. Right, the test listings are cut into five equally large price bands, and the bar shows whether the typical suggestion is too high (red) or too low (blue).
+\todoB{After the final run: describe the direction of the error in the cheapest and the most expensive band and what it means for a host.}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.85\textwidth]{fig_evaluation.png}
+\caption{Left: predicted against real price of the test listings, log scales. Right: median signed error per band of the real price; red means the suggestion is too high, blue too low.}\label{fig:evaluation}
+\end{figure*}
+
+\paragraph{Success criteria (5d).}
+Table~\ref{tab:criteria} compares every metric with the threshold from Section~\ref{sec:bu}. The results cell of the notebook makes the same comparison and records for each criterion whether it is met.
+\todoB{After the final run: say which criteria are met.}
+
+\begin{table}[t]
+\caption{Measured values against the thresholds of Table~\ref{tab:bu} (5d).}\label{tab:criteria}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Threshold & Measured \\
+\midrule
+Share within $\pm$25\,\% & $\geq$ 60\,\% & \res{within}\,\% \\
+$R^2$ (log price) & $\geq$ 0.6 & \res{rlog} \\
+MdAPE & $\leq$ 25\,\% & \res{mdape}\,\% \\
+City error gap & $\leq$ 10\,pp & \res{gap}\,pp \\
+Share of plausible prices & $\geq$ 98\,\% & 99.87\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Protected attribute and bias (5e).}
+The data holds no personal attribute of hosts or guests, so we use \texttt{city} as protected subgroup: it stands for country and income level, and hosts in a city with worse suggestions would be treated unequally. The error should be equal in every city for three reasons. It is measured in percent, so a higher price level alone is no reason for a higher error; all cities come from the same source with the same attributes; and the service makes the same promise to every host. A gap would therefore come from the data or the model, for example from a city with few training listings.
+Table~\ref{tab:bias} and Figure~\ref{fig:bias} show the result: the MdAPE is lowest in \res{best} and highest in \res{worst}, a gap of \res{gap} percentage points against a limit of 10. The room types are a second check; shared rooms are rare, so their value is uncertain.
+\todoB{After the final run: verdict on the bias, and whether one city gets systematically too high or too low suggestions.}
+
+\begin{table}[t]
+\caption{Error per subgroup on the test data (5e). Signed error: positive means the suggestion is too high.}\label{tab:bias}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Subgroup & Rows & MdAPE & Median signed & Within \\
+ & & (\%) & error (\%) & $\pm$25\,\% (\%) \\
+\midrule
+\resrows{cities}
+\midrule
+\resrows{rooms}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_bias_city.png}
+\caption{Typical error per city on the test data; the dashed line is the value for all cities. The text in each bar gives the median direction of the error.}\label{fig:bias}
+\end{figure}
 
 \section{Deployment (Responsible: A+B)}\label{sec:deploy}
 \todoA{Final submission.}
